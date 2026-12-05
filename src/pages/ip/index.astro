@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { IP_TOPICS } from '@data/ips';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '线路技术', href: '/routes/' },
+  { label: 'IP 属性专题', href: '/ip/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('IP 属性技术专题', '区分原生 IP、家宽 IP、住宅 IP 与静态 IP 的技术定义、数据库分类与服务商宣传边界。', buildCanonical('/ip/')),
+];
+---
+
+<BaseLayout
+  title="IP 属性专题 — 原生 IP、家宽 IP、住宅 IP 与静态 IP 详解"
+  description="厘清原生 IP、广播 IP、家宽 IP、住宅 IP 与静态 IP 的技术定义、RIR 注册属性、ASN 类型分类及流媒体/AI 风控影响。"
+  canonicalPath="/ip/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">IP ATTRIBUTE RESEARCH</div>
+      <h1>落地 IP 属性专题</h1>
+      <p class="section-lead">
+        在流媒体解锁、AI 服务风控与跨境业务场景中，“原生 IP”“家宽 IP”“住宅 IP”经常被混为一谈。本专题严格区分技术定义、第三方数据库分类与商业宣传口径。
+      </p>
+
+      <div class="editorial-grid grid-2" style="margin-top:2rem;">
+        {IP_TOPICS.map((ip) => (
+          <a href={ip.href} class="editorial-card">
+            <span class="badge badge-brand">{ip.enName}</span>
+            <h2 style="font-size:1.3rem;margin:0.7rem 0 0.5rem;">{ip.name}</h2>
+            <p style="color:var(--ink-secondary);font-size:0.92rem;">{ip.summary}</p>
+            <p style="font-size:0.84rem;color:var(--brand-accent-dark);margin-bottom:0;">
+              常见误区：{ip.commonMisconception}
+            </p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

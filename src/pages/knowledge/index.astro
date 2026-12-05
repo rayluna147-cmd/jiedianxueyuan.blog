@@ -1,0 +1,55 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '知识学院', href: '/knowledge/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('节点学院知识中心', '新手入门、AI与流媒体访问、故障排查与高频术语问答。', buildCanonical('/knowledge/')),
+];
+---
+
+<BaseLayout
+  title="知识学院 — 新手入门、进阶原理、故障排查与 FAQ"
+  description="节点学院知识学院：系统提供订阅入门教程、AI/流媒体访问机制、网络故障排查手册与常见问题解答。"
+  canonicalPath="/knowledge/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">KNOWLEDGE ACADEMY</div>
+      <h1>节点学院 · 知识中心</h1>
+      <p class="section-lead">
+        按学习阶段与问题场景组织的体系化知识库，帮助新手建立正确认知，帮助进阶用户定位复杂网络问题。
+      </p>
+
+      <div class="editorial-grid grid-2" style="margin-top:2rem;">
+        <a href="/guides/" class="editorial-card">
+          <span class="badge badge-brand">01 · 入门基础</span>
+          <h2 style="font-size:1.3rem;margin:0.65rem 0 0.45rem;">新手入门与订阅指南</h2>
+          <p style="color:var(--ink-secondary);margin:0;">全面掌握订阅链接原理、Clash YAML 与 Base64 格式、规则分流及节点更新规范。</p>
+        </a>
+        <a href="/knowledge/ai-and-streaming-access/" class="editorial-card">
+          <span class="badge badge-brand">02 · 应用场景</span>
+          <h2 style="font-size:1.3rem;margin:0.65rem 0 0.45rem;">AI 与流媒体访问专题</h2>
+          <p style="color:var(--ink-secondary);margin:0;">深入解析 ChatGPT、Claude、Gemini、Netflix 与 Disney+ 的地区合规、IP 风控与解锁原理。</p>
+        </a>
+        <a href="/troubleshooting/" class="editorial-card">
+          <span class="badge badge-accent">03 · 故障排查</span>
+          <h2 style="font-size:1.3rem;margin:0.65rem 0 0.45rem;">连接失败与排障手册</h2>
+          <p style="color:var(--ink-secondary);margin:0;">涵盖连接失败五步排查、TUN 虚拟网卡冲突、系统代理劫持与 DNS 泄露修复方案。</p>
+        </a>
+        <a href="/faq/" class="editorial-card">
+          <span class="badge badge-sage">04 · 高频答疑</span>
+          <h2 style="font-size:1.3rem;margin:0.65rem 0 0.45rem;">常见问题 FAQ 全集</h2>
+          <p style="color:var(--ink-secondary);margin:0;">集中解答流量倍率、设备数限制、机场与 VPN 差异、防跑路策略与 Fake-IP 等常见疑问。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

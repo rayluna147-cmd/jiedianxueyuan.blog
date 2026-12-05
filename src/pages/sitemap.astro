@@ -1,0 +1,88 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { getAllBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const articles = await getCollection('articles');
+const brands = getAllBrands();
+
+const grouped = new Map<string, typeof articles>();
+for (const a of articles) {
+  const list = grouped.get(a.data.sectionLabel) ?? [];
+  list.push(a);
+  grouped.set(a.data.sectionLabel, list);
+}
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: 'HTML 网站地图', href: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title="HTML 网站地图 — 全站专题与品牌索引"
+  description="节点学院（jiedianxueyuan.blog）完整 HTML 网站地图，按专题分类列出全站所有核心页面、品牌档案与技术百科。"
+  canonicalPath="/sitemap/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">HTML SITEMAP</div>
+      <h1>全站 HTML 网站地图</h1>
+      <p class="section-lead">
+        本站同时提供面向搜索引擎的 <a href="/sitemap-index.xml">XML Sitemap</a> 与 <a href="/rss.xml">RSS 订阅源</a>。
+      </p>
+
+      <div class="editorial-grid grid-2" style="margin-top:2rem;">
+        <div class="editorial-card">
+          <h2>核心入口与工具</h2>
+          <ul>
+            <li><a href="/">首页</a></li>
+            <li><a href="/airport/ranking/">机场排行榜</a></li>
+            <li><a href="/airport/compare/">多品牌并排对比工具</a></li>
+            <li><a href="/brands/">机场品牌数据库（{brands.length} 家）</a></li>
+            <li><a href="/routes/">线路技术总览</a></li>
+            <li><a href="/ip/">IP 属性专题总览</a></li>
+            <li><a href="/protocol/">协议百科总览</a></li>
+            <li><a href="/clients/">客户端中心</a></li>
+            <li><a href="/platform/">五大操作系统教程</a></li>
+            <li><a href="/lab/">评测实验室</a></li>
+            <li><a href="/knowledge/">知识学院</a></li>
+            <li><a href="/guides/">新手入门指南</a></li>
+            <li><a href="/troubleshooting/">故障排查手册</a></li>
+            <li><a href="/faq/">常见问题 FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="editorial-card">
+          <h2>品牌数据库档案（动态生成）</h2>
+          <ul>
+            {brands.map((b) => (
+              <li><a href={`/brands/${b.slug}/`}>{b.brandName} ({b.brandId})</a></li>
+            ))}
+          </ul>
+          <h2 style="margin-top:1.5rem;">出版与透明声明</h2>
+          <ul>
+            <li><a href="/about/">关于节点学院</a></li>
+            <li><a href="/editorial-policy/">编辑原则与评测方法</a></li>
+            <li><a href="/disclosure/">商业合作与推广披露</a></li>
+          </ul>
+        </div>
+
+        {Array.from(grouped.entries()).map(([label, list]) => (
+          <div class="editorial-card">
+            <h2>{label}</h2>
+            <ul>
+              {list.map((item) => (
+                <li><a href={item.data.routePath}>{item.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

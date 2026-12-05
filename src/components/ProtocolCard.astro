@@ -1,0 +1,91 @@
+---
+import type { ProtocolTopic } from '@data/protocols';
+
+export interface Props {
+  protocol: ProtocolTopic;
+}
+
+const { protocol } = Astro.props;
+---
+
+<article class="editorial-card protocol-card">
+  <div class="proto-head">
+    <span class="badge badge-brand">{protocol.category}</span>
+    <span class={`badge ${protocol.maintenanceStatus === '已停止维护' ? 'badge-deprecated' : 'badge-sage'}`}>
+      {protocol.maintenanceStatus}
+    </span>
+  </div>
+  <h3><a href={protocol.href}>{protocol.name}</a></h3>
+  <p class="proto-summary">{protocol.summary}</p>
+  <dl class="proto-meta">
+    <div>
+      <dt>性能开销</dt>
+      <dd>{protocol.overhead}</dd>
+    </div>
+    <div>
+      <dt>典型场景</dt>
+      <dd>{protocol.bestScenario}</dd>
+    </div>
+  </dl>
+  <a href={protocol.href} class="proto-link">深入技术原理 →</a>
+</article>
+
+<style>
+  .protocol-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .proto-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .protocol-card h3 {
+    margin: 0;
+    font-size: 1.18rem;
+  }
+
+  .protocol-card h3 a {
+    color: var(--ink-primary);
+  }
+
+  .proto-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .proto-meta {
+    margin: 0.25rem 0;
+    padding: 0.7rem 0.85rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-sm);
+    font-size: 0.84rem;
+  }
+
+  .proto-meta dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+
+  .proto-meta dd {
+    margin: 0.1rem 0 0.5rem;
+    color: var(--ink-primary);
+  }
+
+  .proto-meta div:last-child dd {
+    margin-bottom: 0;
+  }
+
+  .proto-link {
+    margin-top: auto;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+</style>

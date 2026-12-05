@@ -1,0 +1,59 @@
+---
+import type { BreadcrumbItem } from '@utils/seo';
+
+export interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="breadcrumb" aria-label="面包屑导航">
+  <ol>
+    {items.map((item, idx) => (
+      <li>
+        {idx < items.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumb {
+    margin-bottom: 1.2rem;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 0.35rem;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: "/";
+    margin-left: 0.35rem;
+    color: var(--rule-color);
+  }
+
+  .breadcrumb a {
+    color: var(--ink-secondary);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--brand-primary);
+  }
+
+  .breadcrumb span[aria-current="page"] {
+    color: var(--ink-primary);
+    font-weight: 500;
+  }
+</style>

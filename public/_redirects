@@ -1,0 +1,14 @@
+# Canonical redirects for common legacy or alias paths
+/airports/ /airport/recommend/ 301
+/recommend/ /airport/recommend/ 301
+/ranking/ /airport/ranking/ 301
+/compare/ /airport/compare/ 301
+/client/ /clients/ 301
+/protocols/ /protocol/ 301
+/platforms/ /platform/ 301
+/brands/brand-01/ /brands/guangnianti/ 301
+/brands/brand-02/ /brands/jilianyun/ 301
+/brands/brand-03/ /brands/kuaili/ 301
+/brands/brand-04/ /brands/sujie/ 301
+/brands/brand-05/ /brands/bianyuanjiedian/ 301
+/brands/brand-06/ /brands/kexinyun/ 301

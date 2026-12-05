@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import RankingList from '@components/RankingList.astro';
+import Disclosure from '@components/Disclosure.astro';
+import FAQ from '@components/FAQ.astro';
+import { getAllBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd, buildFaqJsonLd, buildItemListJsonLd } from '@utils/seo';
+
+const brands = getAllBrands();
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '机场推荐', href: '/airport/recommend/' },
+  { label: '机场排行榜', href: '/airport/ranking/' },
+];
+
+const faq = [
+  {
+    question: '为什么目前排在第 1 和第 2 的是光年梯与极连云？',
+    answer: '这两家同时给出了百元以内的限时年付小包（光年梯 89 元/年每月 50G、极连云 96 元/年每月 60G），把新手的长期持有门槛压得非常低。同时光年梯 18 元 120G 的入门月付单 GB 成本更划算，极连云则在 500G/1T 大流量档和不限时 399 元 600G 包上补齐了全部计费场景。',
+  },
+  {
+    question: '快狸、速界、边缘节点、可信云分别排在第 3 到第 6 位的原因是什么？',
+    answer: '快狸排第 3，胜在 15 元月付起步加 35 元 250G“灵狸”中流量甜点档；速界排第 4，15 元起步且 25 元 130G 实用，但中高档单价高于快狸；边缘节点排第 5，因已公开入门门槛为 25 元 100G 且高阶档位待补全；可信云排第 6，25 元 150G 到 200 元 1.2T 梯度规整，但缺少百元内年付小包且高阶档没有单价递减。',
+  },
+  {
+    question: '表格里的价格是折前还是折后？优惠码怎么用？',
+    answer: '表格内所有标价均为官方折前资费，确保横向对比口径统一。结账时在对应官网输入本站标注的优惠码（光年梯 GNT80、极连云 JLY888、快狸 kl888、速界 sujie888、边缘节点 xk808、可信云 kxy80）即可按当期规则享受折扣。',
+  },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('2026 机场排行榜：光年梯、极连云、快狸、速界、边缘节点、可信云', '按套餐结构、折前单 GB 成本、试错门槛与核验透明度排序的中文机场排行榜。', buildCanonical('/airport/ranking/')),
+  buildItemListJsonLd('节点学院机场排行榜', brands.map((b) => ({ name: b.brandName, url: `/brands/${b.slug}/` }))),
+  buildFaqJsonLd(faq)!,
+];
+---
+
+<BaseLayout
+  title="机场排行榜 — 光年梯、极连云、快狸、速界、边缘节点、可信云排名与原因"
+  description="节点学院首批 6 家机场完整排序：第 1 光年梯、第 2 极连云、第 3 快狸、第 4 速界、第 5 边缘节点、第 6 可信云，公开折前套餐、优惠码及清晰排名依据。"
+  canonicalPath="/airport/ranking/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">RANKING · 透明榜单与排名依据</div>
+      <h1>2026 机场排行榜（首批 6 家完整顺位与原因）</h1>
+      <p class="section-lead">
+        当前顺位为：<strong>1. 光年梯 → 2. 极连云 → 3. 快狸 → 4. 速界 → 5. 边缘节点 → 6. 可信云</strong>。我们把每一家的折前套餐、专属优惠码、排名理由与独立测速核验状态全部摊开在桌面，不做暗箱打分。
+      </p>
+
+      <Disclosure variant="commercial" />
+      <RankingList brands={brands} />
+
+      <div class="editorial-grid grid-3" style="margin-top: 2rem;">
+        <a href="/airport/compare/" class="editorial-card">
+          <h3>多品牌并排对比工具 →</h3>
+          <p>勾选 2 至 4 家品牌，直接并排核对优惠码、折前价格、流量周期与排名依据。</p>
+        </a>
+        <a href="/airport/recommend/" class="editorial-card">
+          <h3>阅读机场推荐长文 →</h3>
+          <p>按不同预算、运营商和使用习惯，看懂 6 家品牌的真实适配人群。</p>
+        </a>
+        <a href="/lab/testing-methodology/" class="editorial-card">
+          <h3>查看评测方法论 →</h3>
+          <p>了解我们为什么坚持把“套餐账面分析”和“多时段独立测速”严格区分开。</p>
+        </a>
+      </div>
+
+      <FAQ items={faq} />
+    </div>
+  </section>
+</BaseLayout>

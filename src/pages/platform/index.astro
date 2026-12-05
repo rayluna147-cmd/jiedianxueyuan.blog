@@ -1,0 +1,49 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { PLATFORMS } from '@data/platforms';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '系统教程', href: '/platform/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('全平台操作系统机场配置教程', '覆盖 Windows、macOS、Android、iOS 与 Linux 五大操作系统的代理配置与客户端选型指南。', buildCanonical('/platform/')),
+];
+---
+
+<BaseLayout
+  title="系统教程 — Windows、Mac、Android、iOS 与 Linux 机场配置指南"
+  description="按操作系统查阅完整机场与代理客户端配置教程，涵盖客户端推荐、订阅导入、TUN 虚拟网卡、终端代理与后台保活。"
+  canonicalPath="/platform/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">PLATFORM GUIDES</div>
+      <h1>五大操作系统机场配置教程</h1>
+      <p class="section-lead">
+        不同操作系统的网络栈、权限模型与代理接管方式存在显著差异。选择您使用的系统进入针对性教程。
+      </p>
+
+      <div class="editorial-grid grid-2" style="margin-top:2rem;">
+        {PLATFORMS.map((os) => (
+          <a href={os.href} class="editorial-card">
+            <span class="badge badge-brand">{os.enName}</span>
+            <h2 style="font-size:1.3rem;margin:0.65rem 0 0.45rem;">{os.name}</h2>
+            <p style="font-size:0.92rem;color:var(--ink-secondary);">{os.summary}</p>
+            <div style="font-size:0.84rem;color:var(--ink-primary);margin-top:0.6rem;">
+              <strong>推荐客户端：</strong>{os.recommendedClients.join(' / ')}
+            </div>
+            <ul style="font-size:0.84rem;color:var(--ink-muted);margin:0.6rem 0 0;padding-left:1.2rem;">
+              {os.keyFocus.map((k) => <li>{k}</li>)}
+            </ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

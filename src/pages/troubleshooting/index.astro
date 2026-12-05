@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FAQ from '@components/FAQ.astro';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd, buildFaqJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '知识学院', href: '/knowledge/' },
+  { label: '故障排查手册', href: '/troubleshooting/' },
+];
+
+const faq = [
+  {
+    question: '为什么节点测速延迟只有 30ms，但浏览器依然打不开网页？',
+    answer: '多数客户端默认使用 TCPing 检测“本地到国内入口机”的握手延迟，因此即便海外落地机宕机、DNS 被污染或出口被阻断，延迟依然显示极低。请改用 URL Test（HTTP 204 测试）并核查 DNS 配置。',
+  },
+  {
+    question: '同时开启系统代理和 TUN 模式会导致断网吗？',
+    answer: '在部分 Windows/macOS 环境下同时启用系统代理与 TUN 虚拟网卡可能引起路由环路或端口冲突。日常建议二选一：仅浏览器使用可开系统代理，需要终端/游戏/UWP 全流量接管时建议关闭系统代理仅启用 TUN。',
+  },
+  {
+    question: '本地系统时间不准也会导致节点连不上吗？',
+    answer: '会的。VMess、TLS 握手（Trojan/VLESS）与部分现代加密认证强依赖时间同步，本地时间偏差超过 60–90 秒即会导致握手拒绝。排查断连时请先开启系统自动校准时间。',
+  },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('代理与机场故障排查手册', '覆盖机场连接失败、假低延迟、TUN 模式冲突与 DNS 泄露排查。', buildCanonical('/troubleshooting/')),
+  buildFaqJsonLd(faq)!,
+];
+---
+
+<BaseLayout
+  title="故障排查手册 — 机场连接失败、DNS 泄露、TUN 模式与延迟排查"
+  description="系统排查机场连接失败、订阅无法更新、节点延迟低却打不开网页、TUN 模式冲突及 DNS 泄露问题的完整诊断流程。"
+  canonicalPath="/troubleshooting/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">TROUBLESHOOTING RUNBOOK</div>
+      <h1>代理与机场故障排查手册</h1>
+      <p class="section-lead">
+        遇到“连不上、打不开、速度断崖下降或 DNS 泄露”时，请按照以下五步分层定位法，逐层排除本地环境、客户端配置、订阅状态与远端线路问题。
+      </p>
+
+      <div class="editorial-grid grid-2" style="margin:2rem 0;">
+        <a href="/troubleshooting/dns-and-tun-guide/" class="editorial-card">
+          <span class="badge badge-accent">深度专篇</span>
+          <h2 style="font-size:1.25rem;margin:0.6rem 0 0.4rem;">TUN 模式、系统代理、Fake-IP 与 DNS 泄露排查全指南</h2>
+          <p style="color:var(--ink-secondary);margin:0;">详解 Wintun 驱动、stack 栈选择、浏览器安全 DNS 冲突与防泄露配置范例。</p>
+        </a>
+        <a href="/lab/latency/" class="editorial-card">
+          <span class="badge badge-brand">延迟诊断</span>
+          <h2 style="font-size:1.25rem;margin:0.6rem 0 0.4rem;">为什么显示低延迟却打不开网页？TCPing 与 URL Test 解析</h2>
+          <p style="color:var(--ink-secondary);margin:0;">理解入口延迟与端到端 HTTP 连通性检测的本质差异。</p>
+        </a>
+      </div>
+
+      <div class="editorial-card" style="margin-bottom:2rem;">
+        <h2>机场连接失败五步快速自检清单</h2>
+        <ol style="margin-bottom:0;">
+          <li><strong>核对系统时间</strong>：确保 Windows/macOS/手机系统时间已开启自动网络同步（误差控制在 30 秒内）。</li>
+          <li><strong>检查订阅有效性与流量</strong>：登录服务商面板确认套餐未到期、流量未耗尽，并尝试手动更新一次订阅。</li>
+          <li><strong>排除端口与软件冲突</strong>：关闭其他 VPN、游戏加速器或残留代理软件，避免 7890/7897/10808 端口被占用。</li>
+          <li><strong>切换代理接管模式</strong>：在系统代理与 TUN 模式之间二选一测试，不要同时叠加开启。</li>
+          <li><strong>交叉验证网络与节点</strong>：用手机 5G 热点或切换至不同地区节点，判断是本地宽带故障还是单一入口维护。</li>
+        </ol>
+      </div>
+
+      <FAQ items={faq} />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,224 @@
+---
+import type { BrandRecord } from '@data/brands/schema';
+import { VERIFICATION_STATUS_LABELS } from '@data/brands/schema';
+import BrandCard from '@components/BrandCard.astro';
+
+export interface Props {
+  brands: BrandRecord[];
+  showFilters?: boolean;
+  idPrefix?: string;
+}
+
+const { brands, showFilters = true, idPrefix = 'brand-grid' } = Astro.props;
+
+const routes = Array.from(new Set(brands.flatMap((b) => b.routes)));
+const protocols = Array.from(new Set(brands.flatMap((b) => b.protocols)));
+const statuses = Array.from(new Set(brands.map((b) => b.verificationStatus)));
+---
+
+<div class="brand-bento-wrapper" data-brand-filter-root={idPrefix}>
+  {showFilters && (
+    <div class="filter-bar" role="region" aria-label="品牌动态筛选器">
+      <div class="filter-group">
+        <label for={`${idPrefix}-route`}>线路类型</label>
+        <select id={`${idPrefix}-route`} data-filter-route>
+          <option value="">全部线路</option>
+          {routes.map((r) => <option value={r}>{r}</option>)}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for={`${idPrefix}-protocol`}>支持协议</label>
+        <select id={`${idPrefix}-protocol`} data-filter-protocol>
+          <option value="">全部协议</option>
+          {protocols.map((p) => <option value={p}>{p}</option>)}
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for={`${idPrefix}-price`}>月付价格</label>
+        <select id={`${idPrefix}-price`} data-filter-price>
+          <option value="">全部价格</option>
+          <option value="under20">¥20/月以内</option>
+          <option value="20to50">¥20–¥50/月</option>
+          <option value="over50">¥50/月以上</option>
+          <option value="pending">待核验</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for={`${idPrefix}-traffic`}>月流量档位</label>
+        <select id={`${idPrefix}-traffic`} data-filter-traffic>
+          <option value="">全部流量</option>
+          <option value="under100">100GB 以内</option>
+          <option value="100to300">100GB–300GB</option>
+          <option value="over300">300GB 以上</option>
+          <option value="pending">待核验</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for={`${idPrefix}-status`}>核验状态</label>
+        <select id={`${idPrefix}-status`} data-filter-status>
+          <option value="">全部状态</option>
+          {statuses.map((s) => (
+            <option value={s}>{VERIFICATION_STATUS_LABELS[s]}</option>
+          ))}
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-outline filter-reset" data-filter-reset>重置筛选</button>
+    </div>
+  )}
+
+  <div class="filter-summary">
+    <span>当前显示 <strong data-filter-count>{brands.length}</strong> / {brands.length} 家已收录品牌档案</span>
+    <a href="/airport/compare/">打开多品牌并排对比工具 →</a>
+  </div>
+
+  <div class="bento-brand-list" data-brand-cards-container>
+    {brands.map((brand) => <BrandCard brand={brand} />)}
+  </div>
+
+  <p class="filter-empty" data-filter-empty hidden>
+    当前筛选条件下暂无匹配品牌。您可以点击“重置筛选”查看全部 {brands.length} 家档案。
+  </p>
+</div>
+
+<style>
+  .filter-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    align-items: end;
+    padding: 1rem 1.15rem;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+  }
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+  }
+
+  .filter-group label {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .filter-group select {
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    font-size: 0.85rem;
+  }
+
+  .filter-reset {
+    height: 38px;
+    padding: 0 0.9rem;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+
+  .filter-summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    margin-bottom: 1rem;
+  }
+
+  .filter-summary strong {
+    color: var(--brand);
+  }
+
+  .bento-brand-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .filter-empty {
+    padding: 2rem;
+    text-align: center;
+    border-radius: 16px;
+    background: var(--bg-surface);
+    border: 1px dashed var(--border-color);
+    color: var(--ink-muted);
+    margin-top: 1rem;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-brand-filter-root]').forEach((root) => {
+    const routeSel = root.querySelector<HTMLSelectElement>('[data-filter-route]');
+    const protoSel = root.querySelector<HTMLSelectElement>('[data-filter-protocol]');
+    const priceSel = root.querySelector<HTMLSelectElement>('[data-filter-price]');
+    const trafficSel = root.querySelector<HTMLSelectElement>('[data-filter-traffic]');
+    const statusSel = root.querySelector<HTMLSelectElement>('[data-filter-status]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-filter-reset]');
+    const countEl = root.querySelector<HTMLElement>('[data-filter-count]');
+    const emptyEl = root.querySelector<HTMLElement>('[data-filter-empty]');
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-brand-card]'));
+
+    function matchRange(raw: string, mode: string, low: number, high: number): boolean {
+      if (!mode) return true;
+      if (mode === 'pending') return raw === '';
+      if (raw === '') return false;
+      const val = Number(raw);
+      if (mode.startsWith('under')) return val <= low;
+      if (mode.startsWith('over')) return val > high;
+      return val > low && val <= high;
+    }
+
+    function applyFilters() {
+      const r = routeSel?.value || '';
+      const p = protoSel?.value || '';
+      const pr = priceSel?.value || '';
+      const tr = trafficSel?.value || '';
+      const st = statusSel?.value || '';
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const routes = (card.dataset.routes || '').split(',');
+        const protos = (card.dataset.protocols || '').split(',');
+        const status = card.dataset.status || '';
+        const price = card.dataset.price || '';
+        const traffic = card.dataset.traffic || '';
+
+        const ok =
+          (!r || routes.includes(r)) &&
+          (!p || protos.includes(p)) &&
+          (!st || status === st) &&
+          matchRange(price, pr, 20, 50) &&
+          matchRange(traffic, tr, 100, 300);
+
+        card.hidden = !ok;
+        if (ok) visible++;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    [routeSel, protoSel, priceSel, trafficSel, statusSel].forEach((sel) => {
+      sel?.addEventListener('change', applyFilters);
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      [routeSel, protoSel, priceSel, trafficSel, statusSel].forEach((sel) => {
+        if (sel) sel.value = '';
+      });
+      applyFilters();
+    });
+  });
+</script>

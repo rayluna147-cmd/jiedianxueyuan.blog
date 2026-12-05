@@ -1,0 +1,82 @@
+{
+  "brandId": "NA-BRAND-005",
+  "brandName": "边缘节点",
+  "slug": "bianyuanjiedian",
+  "aliases": ["边缘节点机场", "边缘", "EdgeNova", "边缘节点 xk808"],
+  "description": "节点学院首批收录排名第 5 的机场品牌。目前已核对基础套餐为折前 25 元/月含 100G 流量，支持优惠码 xk808，适合看重品牌分流分散或主备双机搭配的用户按月评估。",
+  "operationHistory": "待核验",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "priceCny": 25,
+      "billingCycle": "月付",
+      "trafficGb": 100,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 25 元/月含 100G（约 0.25 元/GB），结账可使用优惠码 xk808；其余更高流量档位待核验补充。",
+      "sourceType": "user_provided"
+    }
+  ],
+  "pricing": {
+    "startingMonthlyCny": 25,
+    "currency": "CNY",
+    "priceRangeLabel": "基础月付 ¥25/月 100G（其余档位待核验）",
+    "hasPayAsYouGo": null,
+    "sourceType": "user_provided"
+  },
+  "traffic": {
+    "monthlyMinGb": 100,
+    "monthlyMaxGb": 100,
+    "summary": "已录基础档 100G/月（高阶档待核验）",
+    "multiplierNote": "节点倍率规则待核验",
+    "sourceType": "user_provided"
+  },
+  "trafficCycle": "月付按月重置",
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "routes": ["BGP中转", "中转线路"],
+  "nodeRegions": ["香港（待核验）", "日本（待核验）", "新加坡（待核验）", "美国（待核验）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "streamingSupport": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "aiCompatibility": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "concurrentDevices": "待核验",
+  "customerService": "待核验",
+  "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "officialWebsite": "https://wep.edgenovaaff.com/",
+  "couponCode": "xk808",
+  "recommendedPlanNote": "当前已确认基础月付 25元/月 100G，建议使用优惠码 xk808 先按月实测本地宽带表现。",
+  "rankingReason": "排在第 5 位主要基于两点：一方面，边缘节点已公开的入门门槛为 25 元/月 100G（折前约 0.25 元/GB），相比前四名 15–18 元的入门门槛以及光年梯/极连云百元内年付小包，初次试错成本更高；另一方面，目前提交的套餐资料仅覆盖基础档，高阶大流量与按量信息尚待核验。但它依然保留在首批 6 家名单中，适合作为中端月付备选或跨品牌容灾观察对象。",
+  "reviewPath": "/reviews/bianyuanjiedian/",
+  "sourceRecords": [
+    {
+      "field": "品牌名称、跳转链接、优惠码与基础套餐",
+      "sourceType": "user_provided",
+      "reference": "站长提交的品牌合作与折前资费清单",
+      "recordedAt": "2026-12-05",
+      "note": "仅收录基础套餐 25 元 100G，其余档位待后续补全。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-05",
+  "featured": true,
+  "commercialSlot": 5,
+  "isSponsored": true,
+  "disclosureLabel": "商业推广合作 · 优惠码 xk808 · 排序第 5 位",
+  "categoryTags": ["recommend", "stable"],
+  "intendedPositioning": "首批第 5 名 · 25元100G中端月付档与跨品牌备选",
+  "testRecords": [],
+  "changeLog": [
+    {
+      "date": "2026-12-05",
+      "summary": "录入边缘节点真实品牌名称、推广链接、优惠码 xk808 及基础月付套餐，确立首批排名第 5 位。",
+      "sourceType": "user_provided"
+    }
+  ]
+}

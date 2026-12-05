@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ClientSwitcher from '@components/ClientSwitcher.astro';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '客户端中心', href: '/clients/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('全平台代理客户端中心', '按 Windows、macOS、iOS、Android 与 Linux 切换浏览活跃维护与已停更代理客户端百科。', buildCanonical('/clients/')),
+];
+---
+
+<BaseLayout
+  title="客户端中心 — Clash Verge Rev、Shadowrocket、sing-box 等全平台百科"
+  description="按操作系统筛选主流代理客户端，核查项目维护状态、支持协议、订阅格式兼容性与停更软件安全迁移路径。"
+  canonicalPath="/clients/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">CLIENT ENCYCLOPEDIA</div>
+      <h1>全平台代理客户端中心</h1>
+      <p class="section-lead">
+        点击下方操作系统标签即时切换适配客户端。我们对已停止维护的历史项目（原版 Clash、Clash for Windows）保留检索入口并明确提示风险与现代替代方案。
+      </p>
+
+      <div style="margin-top:1.8rem;">
+        <ClientSwitcher />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

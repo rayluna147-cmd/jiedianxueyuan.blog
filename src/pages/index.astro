@@ -1,0 +1,839 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import BrandGrid from '@components/BrandGrid.astro';
+import RouteDiagram from '@components/RouteDiagram.astro';
+import ClientSwitcher from '@components/ClientSwitcher.astro';
+import Disclosure from '@components/Disclosure.astro';
+import { SITE } from '@data/site';
+import { getAllBrands, getFeaturedBrands } from '@data/brands';
+import { ROUTE_TOPICS } from '@data/routes';
+import { IP_TOPICS } from '@data/ips';
+import { PROTOCOL_TOPICS } from '@data/protocols';
+import { CLIENTS } from '@data/clients';
+import { PLATFORMS } from '@data/platforms';
+import { buildItemListJsonLd } from '@utils/seo';
+
+const allBrands = getAllBrands();
+const featuredBrands = getFeaturedBrands(SITE.featuredBrandLimit);
+const allArticles = await getCollection('articles');
+const featuredArticles = [...allArticles]
+  .filter((a) => a.data.section !== 'reviews')
+  .sort((a, b) => a.data.homeOrder - b.data.homeOrder)
+  .slice(0, 6);
+
+const homeJsonLd = [
+  buildItemListJsonLd(
+    '节点学院机场品牌动态数据库',
+    allBrands.map((b) => ({ name: b.brandName, url: `/brands/${b.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="节点学院 NODE ACADEMY — 先理解线路，再选择节点"
+  description="节点学院（NODE ACADEMY）是专注于中文机场推荐、中转与专线线路技术、代理协议、全平台客户端百科及透明评测方法论的独立技术知识库。"
+  canonicalPath="/"
+  jsonLd={homeJsonLd}
+>
+  <!-- 00: ClashWiki-Inspired Apple-Editorial Centered Hero + Multi-Device Mockup -->
+  <Hero
+    totalBrands={allBrands.length}
+    totalArticles={allArticles.length}
+    totalClients={CLIENTS.length}
+  />
+
+  <!-- 01: Brand Ranking Bento Ledger -->
+  <section class="cw-section" data-reveal>
+    <div class="container">
+      <div class="cw-sec-head">
+        <div>
+          <span class="cw-sec-eyebrow">BRAND RANKING · 首批 6 家品牌透明排行</span>
+          <h2>折前账面、优惠码与顺位逻辑</h2>
+          <p class="cw-sec-lead">
+            顺位严格公开：<strong>1. 光年梯 → 2. 极连云 → 3. 快狸 → 4. 速界 → 5. 边缘节点 → 6. 可信云</strong>。一键复制优惠码，点击进入各自 5000 字独立评测与完整折前套餐表。
+          </p>
+        </div>
+        <div class="cw-sec-actions">
+          <a href="/airport/ranking/" class="btn btn-outline">透明总榜</a>
+          <a href="/airport/compare/" class="btn btn-primary">并排对比 →</a>
+        </div>
+      </div>
+
+      <Disclosure variant="commercial" />
+      <BrandGrid brands={featuredBrands} showFilters={true} idPrefix="home-brands" />
+    </div>
+  </section>
+
+  <!-- 02: Editorial Proof Bento Card (Soft Sky-Blue Wash + 3 Stacked White Link Cards) -->
+  <section class="cw-section" data-reveal>
+    <div class="container">
+      <div class="proof-bento">
+        <div class="proof-left">
+          <span class="cw-sec-eyebrow">EDITORIAL STANDARD · 节点学院编辑方法</span>
+          <h2>不卖焦虑，<br />只讲物理链路与真实账面。</h2>
+          <p>
+            市面上的机场榜单大多停留在“极速 / 稳定”的形容词堆砌。节点学院把每一家品牌的折前套餐、单 GB 成本、限速或未知字段全部摊开，同时提供 45 篇万字级技术原理解析，帮你建立自己的判断坐标系。
+          </p>
+          <div class="proof-pills">
+            <span>51 篇全站深度文档</span>
+            <span>商业位与实测位分离</span>
+            <span>支持亮/暗双主题阅读</span>
+          </div>
+        </div>
+
+        <div class="proof-right">
+          <a href="/airport/recommend/" class="proof-card">
+            <span class="pc-k">01 · 核心支柱指南</span>
+            <strong>2026 机场推荐万字选购框架</strong>
+            <p>按预算、年付小包、不限时流量与大流量档位横向算清真实账面。</p>
+          </a>
+          <a href="/lab/testing-methodology/" class="proof-card">
+            <span class="pc-k">02 · 评测实验室</span>
+            <strong>单线程 / 多线程测速与 MTR 丢包判读</strong>
+            <p>拆解测速图里的水分来源，说明待核验字段为何绝不编造。</p>
+          </a>
+          <a href="/troubleshooting/dns-and-tun-guide/" class="proof-card">
+            <span class="pc-k">03 · 故障排查手册</span>
+            <strong>DNS 污染、Fake-IP 与 TUN 模式排错全解</strong>
+            <p>解决“延迟很低但打不开网页”“Wintun 冲突”等 90% 高频故障。</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: Route Architecture & IP Matrix Full Bento Stage -->
+  <section class="cw-section" data-reveal>
+    <div class="container">
+      <div class="bento-stage-card">
+        <div class="cw-sec-head">
+          <div>
+            <span class="cw-sec-eyebrow">ROUTE & IP ARCHITECTURE · 线路技术与 IP 矩阵</span>
+            <h2>先拆解物理链路，再谈晚高峰速度</h2>
+            <p class="cw-sec-lead">
+              从公网直连、BGP 多线中转到 IEPL / IPLC 二层专线，配合原生 IP、家宽与静态住宅属性，完整覆盖 7 篇线路万字长文与 4 篇 IP 专题。
+            </p>
+          </div>
+          <div class="cw-sec-actions">
+            <a href="/routes/" class="btn btn-primary">线路技术总览 →</a>
+            <a href="/ip/" class="btn btn-outline">IP 属性专题</a>
+          </div>
+        </div>
+
+        <div class="stage-diagram-wrap">
+          <RouteDiagram />
+        </div>
+
+        <div class="route-bento-grid">
+          {ROUTE_TOPICS.map((route, idx) => (
+            <a href={route.href} class="route-mini-card">
+              <div class="rmc-top">
+                <span class="rmc-idx">R.{String(idx + 1).padStart(2, '0')}</span>
+                <span class="rmc-tier">{route.tier}</span>
+              </div>
+              <h3>{route.name}</h3>
+              <p>{route.summary}</p>
+            </a>
+          ))}
+        </div>
+
+        <div class="ip-pill-strip">
+          <span class="ip-strip-label">IP 属性专题：</span>
+          {IP_TOPICS.map((ip) => (
+            <a href={ip.href} class="ip-pill-link">
+              <strong>{ip.name}</strong>
+              <span>{ip.enName}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: 2-Column Platform Clients + Protocol Encyclopedia Bento -->
+  <section class="cw-section" data-reveal>
+    <div class="container">
+      <div class="cw-sec-head">
+        <div>
+          <span class="cw-sec-eyebrow">CLIENTS & PROTOCOLS · 客户端百科与协议演进</span>
+          <h2>全平台客户端配置与底层协议选型</h2>
+          <p class="cw-sec-lead">
+            收录 10 款主流代理客户端（含原版 Clash / CFW 停更安全迁移路径）与 6 大协议底层解析。
+          </p>
+        </div>
+        <div class="cw-sec-actions">
+          <a href="/clients/" class="btn btn-outline">客户端中心</a>
+          <a href="/protocol/" class="btn btn-primary">协议百科 →</a>
+        </div>
+      </div>
+
+      <div class="bento-surface-panel">
+        <ClientSwitcher />
+        <div class="os-pill-grid">
+          {PLATFORMS.map((os) => (
+            <a href={os.href} class="os-pill-card">
+              <strong>{os.enName}</strong>
+              <span>{os.recommendedClients.slice(0, 2).join(' / ')}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="proto-bento-grid">
+        {PROTOCOL_TOPICS.map((p) => (
+          <a href={p.href} class="proto-bento-card">
+            <div class="pbc-head">
+              <strong>{p.name}</strong>
+              <span class={`badge ${p.maintenanceStatus === '已停止维护' ? 'badge-deprecated' : 'badge-brand'}`}>
+                {p.maintenanceStatus}
+              </span>
+            </div>
+            <p>{p.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: Featured 10,000-Word Monographs Grid -->
+  <section class="cw-section" data-reveal>
+    <div class="container">
+      <div class="cw-sec-head">
+        <div>
+          <span class="cw-sec-eyebrow">DEEP MONOGRAPHS · 万字深度专题</span>
+          <h2>编辑部精选核心长文</h2>
+          <p class="cw-sec-lead">
+            每篇均为万字级深度技术指南，配备 3 栏 Wiki 文档目录、右侧大纲与 FAQ 速查。
+          </p>
+        </div>
+        <a href="/knowledge/" class="btn btn-outline">浏览全部知识学院 →</a>
+      </div>
+
+      <div class="article-bento-grid">
+        {featuredArticles.map((article) => (
+          <a href={article.data.routePath} class="article-bento-card">
+            <div class="abc-meta">
+              <span class="badge badge-brand">{article.data.sectionLabel}</span>
+              <span>约 {article.data.readingMinutes} 分钟</span>
+            </div>
+            <h3>{article.data.title}</h3>
+            <p>{article.data.description}</p>
+            <span class="abc-more">进入文档阅读 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06: ClashWiki Signature Bottom Docs Invite (Left Text + Right 3D-Tilted config.yaml) -->
+  <section class="cw-section" data-reveal>
+    <div class="container">
+      <div class="docs-invite-bento">
+        <div class="docs-invite-left">
+          <span class="cw-sec-eyebrow">WIKI DOCS · 三栏结构化知识库</span>
+          <h2>先看文档，少走弯路。</h2>
+          <p>
+            从零基础订阅导入、TUN 虚拟网卡防泄露、AI/流媒体风控解锁，到多机场主备分流配置，节点学院所有长文均采用左侧全站目录 + 中间沉浸排版 + 右侧“本页内容”大纲的三栏文档体验。
+          </p>
+
+          <div class="docs-quick-links">
+            <a href="/guides/">新手入门与订阅指南 →</a>
+            <a href="/knowledge/ai-and-streaming-access/">AI 与流媒体风控专题 →</a>
+            <a href="/troubleshooting/">故障排查与 DNS/TUN →</a>
+            <a href="/lab/">评测实验室与透明披露 →</a>
+          </div>
+
+          <div class="docs-invite-ctas">
+            <a href="/guides/subscription-and-import/" class="btn btn-primary">从零开始阅读文档</a>
+            <a href="/about/" class="btn btn-outline">关于节点学院</a>
+          </div>
+        </div>
+
+        <div class="docs-invite-right" aria-label="Clash Meta / Mihomo config.yaml 示例">
+          <div class="yaml-stack-back" aria-hidden="true"></div>
+          <div class="yaml-window">
+            <div class="yaml-bar">
+              <div class="yaml-dots">
+                <span class="d-red"></span>
+                <span class="d-yellow"></span>
+                <span class="d-green"></span>
+              </div>
+              <span class="yaml-file">config.yaml — Mihomo / Clash Verge Rev</span>
+            </div>
+            <pre class="yaml-code"><code><span class="yk">mixed-port</span>: <span class="yn">7897</span>
+<span class="yk">allow-lan</span>: <span class="yb">false</span>
+<span class="yk">mode</span>: <span class="ys">rule</span>
+<span class="yk">unified-delay</span>: <span class="yb">true</span>
+
+<span class="yk">tun</span>:
+  <span class="yk">enable</span>: <span class="yb">true</span>
+  <span class="yk">stack</span>: <span class="ys">mixed</span>
+  <span class="yk">auto-route</span>: <span class="yb">true</span>
+  <span class="yk">strict-route</span>: <span class="yb">true</span>
+
+<span class="yk">dns</span>:
+  <span class="yk">enable</span>: <span class="yb">true</span>
+  <span class="yk">enhanced-mode</span>: <span class="ys">fake-ip</span>
+  <span class="yk">nameserver</span>:
+    - <span class="ys">https://223.5.5.5/dns-query</span>
+  <span class="yk">fallback</span>:
+    - <span class="ys">https://1.1.1.1/dns-query</span>
+
+<span class="yk">rules</span>:
+  - <span class="ys">GEOSITE,openai,AI-Native-IP</span>
+  - <span class="ys">GEOSITE,cn,DIRECT</span>
+  - <span class="ys">MATCH,HK-IEPL-Auto</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cw-section {
+    padding: clamp(2.8rem, 5vw, 4.4rem) 0;
+  }
+
+  .cw-sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .cw-sec-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brand);
+    margin-bottom: 0.45rem;
+  }
+
+  .cw-sec-head h2 {
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+  }
+
+  .cw-sec-lead {
+    margin: 0;
+    max-width: 680px;
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+  }
+
+  .cw-sec-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  /* Proof Bento Card (ClashWiki soft blue gradient wash) */
+  .proof-bento {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 2.2rem;
+    align-items: center;
+    padding: clamp(1.8rem, 3.8vw, 3rem);
+    border-radius: 24px;
+    background: radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.12) 0%, var(--bg-surface) 58%);
+    border: 1px solid var(--border-color);
+  }
+
+  .proof-left h2 {
+    margin: 0 0 0.9rem;
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .proof-left p {
+    margin: 0 0 1.25rem;
+    font-size: 0.96rem;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+
+  .proof-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .proof-pills span {
+    padding: 0.3rem 0.72rem;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .proof-right {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .proof-card {
+    display: block;
+    padding: 1.15rem 1.25rem;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .proof-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: var(--ink-primary);
+  }
+
+  .pc-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-bottom: 0.25rem;
+  }
+
+  .proof-card strong {
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .proof-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  /* Route & IP Bento Stage */
+  .bento-stage-card {
+    padding: clamp(1.6rem, 3.5vw, 2.6rem);
+    border-radius: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+  }
+
+  .stage-diagram-wrap {
+    margin-bottom: 1.5rem;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .route-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.9rem;
+  }
+
+  .route-mini-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.15rem;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .route-mini-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+    color: var(--ink-primary);
+  }
+
+  .rmc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .rmc-idx {
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .rmc-tier {
+    color: var(--ink-muted);
+  }
+
+  .route-mini-card h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+
+  .route-mini-card p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+  }
+
+  .ip-pill-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1.35rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .ip-strip-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .ip-pill-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .ip-pill-link:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .ip-pill-link span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+  }
+
+  /* Clients & Protocols */
+  .bento-surface-panel {
+    padding: clamp(1.3rem, 2.5vw, 2rem);
+    border-radius: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    margin-bottom: 1.2rem;
+  }
+
+  .os-pill-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+  }
+
+  .os-pill-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    transition: border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .os-pill-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-1px);
+    color: var(--brand);
+  }
+
+  .os-pill-card strong {
+    font-size: 0.95rem;
+  }
+
+  .os-pill-card span {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .proto-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .proto-bento-card {
+    display: block;
+    padding: 1.15rem 1.25rem;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .proto-bento-card:hover {
+    border-color: var(--brand);
+    box-shadow: var(--shadow-md);
+    color: var(--ink-primary);
+  }
+
+  .pbc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .pbc-head strong {
+    font-size: 1rem;
+  }
+
+  .proto-bento-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-secondary);
+    line-height: 1.58;
+  }
+
+  /* Featured Articles */
+  .article-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .article-bento-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 1.3rem 1.35rem;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .article-bento-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    color: var(--ink-primary);
+  }
+
+  .abc-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .article-bento-card h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.4;
+  }
+
+  .article-bento-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .abc-more {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--brand);
+    margin-top: 0.35rem;
+  }
+
+  /* Docs Invite Bento + 3D-tilted config.yaml */
+  .docs-invite-bento {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: clamp(1.8rem, 4vw, 3.2rem);
+    border-radius: 24px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+  }
+
+  .docs-invite-left h2 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .docs-invite-left p {
+    margin: 0 0 1.25rem;
+    color: var(--ink-secondary);
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  .docs-quick-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .docs-quick-links a {
+    padding: 0.65rem 0.9rem;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .docs-quick-links a:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .docs-invite-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+
+  .docs-invite-right {
+    position: relative;
+    padding: 0.6rem;
+    perspective: 1100px;
+  }
+
+  .yaml-stack-back {
+    position: absolute;
+    inset: 14px 4px 4px 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(99, 102, 241, 0.14));
+    border: 1px solid var(--border-color);
+    transform: rotate(2.5deg);
+  }
+
+  .yaml-window {
+    position: relative;
+    border-radius: 18px;
+    background: #16181D;
+    border: 1px solid #2D313A;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transform: rotateY(-6deg) rotateX(2deg);
+    transition: transform var(--transition-med);
+  }
+
+  .yaml-window:hover {
+    transform: rotateY(0deg) rotateX(0deg);
+  }
+
+  .yaml-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    background: #1E2128;
+    border-bottom: 1px solid #2D313A;
+  }
+
+  .yaml-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .yaml-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+  }
+
+  .d-red { background: #FF5F56; }
+  .d-yellow { background: #FFBD2E; }
+  .d-green { background: #27C93F; }
+
+  .yaml-file {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #9CA3AF;
+  }
+
+  .yaml-code {
+    margin: 0;
+    padding: 1.1rem 1.25rem;
+    background: transparent !important;
+    border: none !important;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.62;
+    color: #E5E7EB;
+    overflow-x: auto;
+  }
+
+  .yaml-code code {
+    background: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+  }
+
+  .yk { color: #60A5FA; }
+  .ys { color: #86EFAC; }
+  .yn { color: #FCD34D; }
+  .yb { color: #F472B6; }
+
+  @media (max-width: 1024px) {
+    .proof-bento,
+    .docs-invite-bento {
+      grid-template-columns: 1fr;
+    }
+    .os-pill-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .proto-bento-grid,
+    .article-bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .yaml-window {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .proto-bento-grid,
+    .article-bento-grid,
+    .docs-quick-links {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

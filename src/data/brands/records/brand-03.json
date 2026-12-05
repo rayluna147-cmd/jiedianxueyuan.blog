@@ -1,0 +1,121 @@
+{
+  "brandId": "NA-BRAND-003",
+  "brandName": "快狸",
+  "slug": "kuaili",
+  "aliases": ["快狸机场", "快狸 kl888"],
+  "description": "节点学院首批收录排名第 3 的机场品牌。月付起步价低至 15 元（50G），并在 35 元/月 250G 的“灵狸”档位给出了极具竞争力的中流量单价，支持优惠码 kl888。",
+  "operationHistory": "待核验",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "priceCny": 15,
+      "billingCycle": "月付",
+      "trafficGb": 50,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 15 元/月含 50G，月付试错门槛低。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "小狸",
+      "priceCny": 22,
+      "billingCycle": "月付",
+      "trafficGb": 100,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 22 元/月含 100G，日常通勤与浏览主力档。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "灵狸",
+      "priceCny": 35,
+      "billingCycle": "月付",
+      "trafficGb": 250,
+      "deviceLimit": "待核验",
+      "routeTier": "中流量高性价比档（待核验）",
+      "notes": "打折前 35 元/月含 250G（约 0.14 元/GB），是快狸全线最值得重点关注的甜点档。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "夜狸",
+      "priceCny": 95,
+      "billingCycle": "月付",
+      "trafficGb": 500,
+      "deviceLimit": "待核验",
+      "routeTier": "大流量档（待核验）",
+      "notes": "打折前 95 元/月含 500G。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "天狸",
+      "priceCny": 180,
+      "billingCycle": "月付",
+      "trafficGb": 1024,
+      "deviceLimit": "待核验",
+      "routeTier": "超大流量档（待核验）",
+      "notes": "打折前 180 元/月含 1T 流量。",
+      "sourceType": "user_provided"
+    }
+  ],
+  "pricing": {
+    "startingMonthlyCny": 15,
+    "currency": "CNY",
+    "priceRangeLabel": "月付 ¥15–¥180/月（折前）",
+    "hasPayAsYouGo": false,
+    "sourceType": "user_provided"
+  },
+  "traffic": {
+    "monthlyMinGb": 50,
+    "monthlyMaxGb": 1024,
+    "summary": "50G/月 至 1T/月",
+    "multiplierNote": "节点倍率规则待核验",
+    "sourceType": "user_provided"
+  },
+  "trafficCycle": "月付按月重置",
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "routes": ["BGP中转", "中转线路"],
+  "nodeRegions": ["香港（待核验）", "日本（待核验）", "新加坡（待核验）", "美国（待核验）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "streamingSupport": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "aiCompatibility": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "concurrentDevices": "待核验",
+  "customerService": "待核验",
+  "affiliateUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "officialWebsite": "https://aolaiyun01.kuailiaff.com/",
+  "couponCode": "kl888",
+  "recommendedPlanNote": "月付轻度尝鲜看 15元 50G 基础档；中度主力最推荐 35元/月 250G“灵狸”档，配合优惠码 kl888 使用。",
+  "rankingReason": "排在第 3 位是因为快狸在“纯月付灵活档”里把入门价压到 15 元，同时中流量的“灵狸”档（35 元 250G，约 0.14 元/GB）在 200G–300G 区间表现很能打，比速界 50 元 260G 与可信云 50 元 300G 的月支出更友好。之所以排在光年梯与极连云之后，主要是缺少百元以内限时年付小包及不限时按量包，且 500G/1T 高阶档折前价格高于极连云。",
+  "reviewPath": "/reviews/kuaili/",
+  "sourceRecords": [
+    {
+      "field": "品牌名称、跳转链接、优惠码与套餐价格",
+      "sourceType": "user_provided",
+      "reference": "站长提交的品牌合作与折前资费清单",
+      "recordedAt": "2026-12-05"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-05",
+  "featured": true,
+  "commercialSlot": 3,
+  "isSponsored": true,
+  "disclosureLabel": "商业推广合作 · 优惠码 kl888 · 排序第 3 位",
+  "categoryTags": ["recommend", "value", "cheap"],
+  "intendedPositioning": "首批第 3 名 · 15元低门槛月付 + 35元250G中流量甜点档",
+  "testRecords": [],
+  "changeLog": [
+    {
+      "date": "2026-12-05",
+      "summary": "录入快狸真实品牌名称、推广链接、优惠码 kl888 及 5 档月付套餐，确立首批排名第 3 位。",
+      "sourceType": "user_provided"
+    }
+  ]
+}

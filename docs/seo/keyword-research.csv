@@ -1,0 +1,91 @@
+keyword,keyword_group,search_intent,target_url,supporting_urls,priority,competition,serp_observation,source,verified_search_volume,research_date,content_status
+机场推荐,A-机场推荐,商业调研/对比决策,/airport/recommend/,/airport/ranking/|/airport/selection-guide/|/brands/,P0,极高,SERP以GitHub清单/导航博客/多品牌推荐文为主，普遍缺少线路原理与核验状态透明说明,Bing/Google SERP调研,待验证,2026-12-05,published
+梯子推荐,A-机场推荐,商业调研/新手选购,/ladder/recommend/,/airport/recommend/|/knowledge/|/clients/,P0,极高,偏泛人群搜索，SERP混杂VPN与机场订阅服务，缺口在于清晰区分传统VPN与机场订阅体系,Bing/Google SERP调研,待验证,2026-12-05,published
+机场排名,A-机场推荐,榜单比较,/airport/ranking/,/airport/compare/|/lab/testing-methodology/|/brands/,P0,极高,SERP多数榜单缺乏评分依据且推广与实测混为一谈，明确分离商业位与指标可形成差异化,Bing/Google SERP调研,待验证,2026-12-05,published
+机场排行榜,A-机场推荐,榜单比较,/airport/ranking/,/airport/recommend/|/airport/compare/,P0,高,与机场排名高度同意图，合并承接在排行榜核心页并通过表格和筛选器覆盖,Bing/Google SERP调研,待验证,2026-12-05,published
+机场评测,A-机场推荐,深度评测/验证,/brands/,/lab/testing-methodology/|/lab/speed-test/|/airport/ranking/,P0,高,常见评测多为单次测速截图，缺乏测试环境参数（运营商/时间/节点/方法）与数据来源区分,Bing/Google SERP调研,待验证,2026-12-05,published
+机场对比,A-机场推荐,横向参数对比,/airport/compare/,/brands/|/airport/ranking/|/routes/relay/,P0,高,SERP多为静态文字表，缺少交互式多品牌筛选与并排对比工具,Bing/Google SERP调研,待验证,2026-12-05,published
+性价比机场,A-机场推荐,预算型决策,/airport/value/,/airport/cheap/|/routes/bgp/|/airport/compare/,P1,高,高意向商业词，用户关注BGP中转与单GB成本平衡，内容缺口在流量周期与倍率说明,Bing/Google SERP调研,待验证,2026-12-05,published
+便宜机场,A-机场推荐,低价/按量需求,/airport/cheap/,/airport/value/|/routes/direct/|/airport/selection-guide/,P1,高,SERP充斥低价导流文，用户容易踩超售与跑路坑，需客观提示低价架构的风险边界,Bing/Google SERP调研,待验证,2026-12-05,published
+稳定机场,A-机场推荐,高可用/晚高峰需求,/airport/stable/,/routes/iplc/|/routes/iepl/|/routes/peak-hours/,P0,高,高价值用户词，搜索者核心关注晚高峰丢包率、多入口冗余与专线架构,Bing/Google SERP调研,待验证,2026-12-05,published
+机场测速,A-机场推荐,性能评估/方法,/lab/speed-test/,/lab/latency/|/lab/packet-loss/|/lab/testing-methodology/,P1,中,SERP多介绍测速软件或贴图，缺少解释测速图口径、单线程/多线程差异与晚高峰采样意义,Bing/Google SERP调研,待验证,2026-12-05,published
+机场月付推荐,A-机场推荐,低风险试用决策,/airport/selection-guide/,/airport/recommend/|/airport/value/,P1,中,防跑路核心长尾词，用户明确倾向月付/按量试错而非大额年付,Bing/Google SERP调研,待验证,2026-12-05,published
+机场怎么选,A-机场推荐,决策指南/知识型,/airport/selection-guide/,/routes/relay/|/protocol/selection-guide/|/clients/,P0,高,非常适合作为信息型入口承接Bing特色摘要与AEO直接回答,Bing/Google SERP调研,待验证,2026-12-05,published
+按量计费机场,A-机场推荐,备用容灾需求,/airport/cheap/,/airport/selection-guide/|/airport/value/,P2,中,长尾实用词，常与“主力+备用”双机策略同时出现,Bing/Google SERP调研,待验证,2026-12-05,published
+中转机场,B-线路技术,技术理解+选型,/routes/relay/,/routes/bgp/|/routes/direct/|/airport/recommend/,P0,高,SERP多简短科普，缺少入口-隧道-落地三段链路图示与运营商跨网分析,Bing/Google SERP调研,待验证,2026-12-05,published
+BGP机场,B-线路技术,技术理解+选型,/routes/bgp/,/routes/relay/|/routes/three-network/,P0,中,用户常混淆单线中转与多线BGP中转，需明确自治系统AS与三网路由回程机制,Bing/Google SERP调研,待验证,2026-12-05,published
+直连机场,B-线路技术,技术理解+预算,/routes/direct/,/routes/relay/|/airport/cheap/|/protocol/v2ray/,P1,中,直连与现代抗封锁协议（Reality/Hysteria2）结合是2025-2026新趋势，旧文章普遍过时,Bing/Google SERP调研,待验证,2026-12-05,published
+IPLC机场,B-线路技术,高端专线研究,/routes/iplc/,/routes/iepl/|/airport/stable/,P0,高,IPLC与IEPL常被混用，缺乏清晰区分传统TDM电路与以太网专线的技术文章,Bing/Google SERP调研,待验证,2026-12-05,published
+IEPL机场,B-线路技术,高端专线研究,/routes/iepl/,/routes/iplc/|/airport/stable/|/routes/peak-hours/,P0,高,高端机场主力架构，需客观说明“不过公网出口”的技术边界与成本构成,Bing/Google SERP调研,待验证,2026-12-05,published
+专线机场,B-线路技术,高端专线汇总,/routes/iepl/,/routes/iplc/|/airport/stable/,P0,高,与IPLC/IEPL意图高度重合，通过IEPL与IPLC双专题页及稳定机场专题承接,Bing/Google SERP调研,待验证,2026-12-05,published
+三网优化机场,B-线路技术,运营商适配,/routes/three-network/,/routes/bgp/|/routes/peak-hours/,P1,中,电信CN2 GIA、联通9929/4837、移动CMI/CMIN2差异清晰化是核心内容机会,Bing/Google SERP调研,待验证,2026-12-05,published
+晚高峰稳定机场,B-线路技术,痛点解决,/routes/peak-hours/,/airport/stable/|/lab/packet-loss/|/routes/iepl/,P1,中,20:00-23:30跨境出口拥堵与QoS限速分析，适合评测实验室+线路专题联动,Bing/Google SERP调研,待验证,2026-12-05,published
+中转和专线区别,B-线路技术,概念对比,/routes/relay/,/routes/iepl/|/routes/iplc/,P1,中,高频问答型长尾词，适合Answer First与对比表格直接命中AEO,Bing/Google SERP调研,待验证,2026-12-05,published
+原生IP机场,C-IP专题,概念+流媒体/风控,/ip/native-ip/,/ip/residential/|/ip/home-broadband/,P0,高,SERP常混淆原生IP与住宅IP，需要明确RIR WHOIS注册地与实际广播地的技术定义,Bing/Google SERP调研,待验证,2026-12-05,published
+家宽IP机场,C-IP专题,风控/账号业务,/ip/home-broadband/,/ip/residential/|/ip/native-ip/,P1,中,重点拆解ISP分配属性、数据库识别差异（MaxMind/IPinfo/Scamalytics）与宣传边界,Bing/Google SERP调研,待验证,2026-12-05,published
+住宅IP机场,C-IP专题,跨境/高信任度,/ip/residential/,/ip/home-broadband/|/ip/static-ip/,P0,高,跨境电商与AI注册高频词，需区分共享机房节点与独享静态住宅代理的适用边界,Bing/Google SERP调研,待验证,2026-12-05,published
+静态IP机场,C-IP专题,固定出口需求,/ip/static-ip/,/ip/residential/|/ip/native-ip/,P1,中,解释静态与动态IP差异及跨境店铺、远程办公固定白名单需求,Bing/Google SERP调研,待验证,2026-12-05,published
+原生IP和住宅IP区别,C-IP专题,概念对比,/ip/native-ip/,/ip/residential/|/ip/home-broadband/,P1,中,极高信息增益的对比查询，适合作为GEO/AEO权威引用源,Bing/Google SERP调研,待验证,2026-12-05,published
+广播IP是什么意思,C-IP专题,术语科普,/ip/native-ip/,/knowledge/,P2,低,与原生IP相对的底层BGP广播概念，纳入原生IP专题章节承接,Bing/Google SERP调研,待验证,2026-12-05,published
+SS机场,D-协议专题,协议理解+选型,/protocol/ss/,/protocol/selection-guide/|/routes/relay/,P1,中,Shadowsocks在中转与专线中仍为主力，需解释AEAD/2022加密演进与低开销优势,Bing/Google SERP调研,待验证,2026-12-05,published
+SSR机场,D-协议专题,历史协议查询,/protocol/ssr/,/protocol/ss/|/protocol/selection-guide/,P2,低,明确告知SSR已停止维护且逐渐被新内核淘汰，引导迁移至现代协议,Bing/Google SERP调研,待验证,2026-12-05,published
+V2Ray机场,D-协议专题,协议理解+选型,/protocol/v2ray/,/protocol/selection-guide/|/clients/v2rayn/|/clients/v2rayng/,P0,高,涵盖VMess到VLESS+Reality的技术演进，解决老教程混淆V2Ray与Xray的问题,Bing/Google SERP调研,待验证,2026-12-05,published
+Trojan机场,D-协议专题,协议理解+选型,/protocol/trojan/,/protocol/selection-guide/|/routes/iepl/,P0,高,解释TLS 443伪装原理、握手开销与中高端机场广泛采用的工程原因,Bing/Google SERP调研,待验证,2026-12-05,published
+sing-box机场,D-协议专题,新内核/新协议,/protocol/sing-box/,/clients/sing-box/|/protocol/selection-guide/,P0,中,需明确区分“sing-box是通用代理内核/平台而非单一传输协议”，覆盖Hysteria2/TUIC,Bing/Google SERP调研,待验证,2026-12-05,published
+机场协议怎么选,D-协议专题,决策对比,/protocol/selection-guide/,/protocol/ss/|/protocol/v2ray/|/protocol/trojan/|/protocol/sing-box/,P1,中,综合对比矩阵，强调“先看线路架构，再看协议与客户端兼容”,Bing/Google SERP调研,待验证,2026-12-05,published
+Hysteria2协议,D-协议专题,弱网高速协议,/protocol/sing-box/,/protocol/selection-guide/|/routes/direct/,P2,中,QUIC拥塞控制与弱网优化热点词，归入sing-box与协议选型专题深度覆盖,Bing/Google SERP调研,待验证,2026-12-05,published
+VLESS Reality协议,D-协议专题,抗封锁协议,/protocol/v2ray/,/protocol/selection-guide/|/routes/direct/,P1,中,直连场景主流抗探测方案，纳入V2Ray专题核心章节,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash机场,E-客户端中心,客户端+订阅生态,/clients/clash/,/clients/clash-verge/|/clients/clash-meta/|/guides/,P0,极高,原版Clash内核已删库停更，SERP大量老文未更新迁移建议，急需权威现状说明,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash Verge机场,E-客户端中心,桌面主力客户端,/clients/clash-verge/,/clients/clash-meta/|/platform/windows/|/platform/mac/,P0,高,明确说明原版Clash Verge停更后社区主力为Clash Verge Rev（Tauri+Rust+Mihomo）,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash Verge Rev教程,E-客户端中心,安装与配置教程,/clients/clash-verge/,/platform/windows/|/troubleshooting/,P1,高,高需求实操词，覆盖订阅导入、TUN模式、规则覆写与内核切换,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash Meta机场,E-客户端中心,核心内核百科,/clients/clash-meta/,/clients/clash-verge/|/clients/clash/,P1,中,明确说明Clash.Meta已更名为Mihomo并保持高活跃迭代，支持VLESS/Hy2/TUIC,Bing/Google SERP调研,待验证,2026-12-05,published
+Mihomo内核,E-客户端中心,内核技术词,/clients/clash-meta/,/clients/clash-verge/,P2,中,开发者与进阶用户搜索词，与Clash Meta同页承接,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash for Windows机场,E-客户端中心,停更软件替代,/clients/clash-for-windows/,/clients/clash-verge/|/platform/windows/,P0,高,CFW于2023年11月停止维护，保留入口并提示第三方汉化/野包风险及安全迁移路径,Bing/Google SERP调研,待验证,2026-12-05,published
+Shadowrocket机场,E-客户端中心,iOS主力客户端,/clients/shadowrocket/,/platform/ios/|/guides/,P0,极高,小火箭为iOS最普及工具，覆盖外区Apple ID获取、订阅导入、规则分流与新协议支持,Bing/Google SERP调研,待验证,2026-12-05,published
+小火箭教程,E-客户端中心,iOS实操教程,/clients/shadowrocket/,/platform/ios/|/faq/,P1,极高,与Shadowrocket高度同源，在页面标题/正文中自然融合中文俗称,Bing/Google SERP调研,待验证,2026-12-05,published
+Quantumult X机场,E-客户端中心,iOS进阶客户端,/clients/quantumult-x/,/platform/ios/|/clients/stash/,P1,中,说明圈X维护放缓现状、脚本/重写生态特色及与Shadowrocket/Stash差异,Bing/Google SERP调研,待验证,2026-12-05,published
+Stash机场,E-客户端中心,Apple生态Clash系,/clients/stash/,/platform/ios/|/platform/mac/|/clients/clash-meta/,P1,中,主打iOS/macOS/tvOS原生Clash规则兼容，更新活跃,Bing/Google SERP调研,待验证,2026-12-05,published
+V2RayN机场,E-客户端中心,Windows全能客户端,/clients/v2rayn/,/platform/windows/|/protocol/v2ray/,P0,高,支持Xray/sing-box多核心，Windows进阶用户高频搜索词,Bing/Google SERP调研,待验证,2026-12-05,published
+v2rayNG机场,E-客户端中心,Android经典客户端,/clients/v2rayng/,/platform/android/|/protocol/v2ray/,P0,高,Android最常见开源客户端之一，覆盖订阅更新、分应用代理与排障,Bing/Google SERP调研,待验证,2026-12-05,published
+sing-box客户端,E-客户端中心,全平台现代内核,/clients/sing-box/,/protocol/sing-box/|/platform/linux/|/platform/ios/,P1,中,覆盖官方SFA/SFI/SFM与JSON配置结构及订阅转换需求,Bing/Google SERP调研,待验证,2026-12-05,published
+代理客户端推荐,E-客户端中心,全平台汇总,/clients/,/platform/windows/|/platform/mac/|/platform/ios/|/platform/android/,P0,高,客户端中心总览页承接，内置系统切换交互器,Bing/Google SERP调研,待验证,2026-12-05,published
+Windows机场,F-操作系统,Windows选型+配置,/platform/windows/,/clients/clash-verge/|/clients/v2rayn/|/clients/clash-for-windows/,P0,高,重点解决CFW停更后的替代方案、系统代理与TUN虚拟网卡权限问题,Bing/Google SERP调研,待验证,2026-12-05,published
+机场Windows客户端,F-操作系统,Windows工具选择,/platform/windows/,/clients/clash-verge/|/clients/v2rayn/,P1,高,与Windows机场同页承接，提供明确推荐梯度,Bing/Google SERP调研,待验证,2026-12-05,published
+Mac机场,F-操作系统,macOS选型+配置,/platform/mac/,/clients/clash-verge/|/clients/stash/|/clients/sing-box/,P0,高,覆盖Apple Silicon/Intel适配、Enhanced Mode与终端命令行代理配置,Bing/Google SERP调研,待验证,2026-12-05,published
+机场Mac客户端,F-操作系统,macOS工具选择,/platform/mac/,/clients/clash-verge/|/clients/stash/,P1,高,合并于macOS平台专题并联动客户端百科,Bing/Google SERP调研,待验证,2026-12-05,published
+Android机场,F-操作系统,安卓选型+配置,/platform/android/,/clients/v2rayng/|/clients/clash-meta/|/clients/sing-box/,P0,高,重点涵盖国产ROM后台保活、分应用代理与CMFA/v2rayNG选择,Bing/Google SERP调研,待验证,2026-12-05,published
+机场安卓客户端,F-操作系统,安卓工具选择,/platform/android/,/clients/v2rayng/|/clients/sing-box/,P1,高,合并于Android平台专题页,Bing/Google SERP调研,待验证,2026-12-05,published
+iOS机场,F-操作系统,iPhone/iPad选型,/platform/ios/,/clients/shadowrocket/|/clients/stash/|/clients/quantumult-x/,P0,极高,重点涵盖外区App Store、Network Extension机制与客户端横向比较,Bing/Google SERP调研,待验证,2026-12-05,published
+机场iPhone客户端,F-操作系统,iPhone工具选择,/platform/ios/,/clients/shadowrocket/|/clients/stash/,P1,高,合并于iOS平台专题页,Bing/Google SERP调研,待验证,2026-12-05,published
+Linux机场,F-操作系统,Linux桌面与服务器,/platform/linux/,/clients/sing-box/|/clients/clash-verge/|/clients/clash-meta/,P1,中,涵盖systemd守护进程、mihomo/sing-box无头部署、环境变量与TUN路由,Bing/Google SERP调研,待验证,2026-12-05,published
+Linux机场客户端,F-操作系统,Linux工具选择,/platform/linux/,/clients/clash-verge/|/clients/sing-box/,P1,中,合并于Linux平台专题页,Bing/Google SERP调研,待验证,2026-12-05,published
+ChatGPT机场,G-AI与流媒体,AI解锁与风控,/knowledge/ai-and-streaming-access/,/ip/native-ip/|/ip/residential/|/airport/stable/,P0,高,高增长需求，核心在于落地IP风控分数、地区合规性与账号安全边界,Bing/Google SERP调研,待验证,2026-12-05,published
+Claude机场,G-AI与流媒体,AI风控严格场景,/knowledge/ai-and-streaming-access/,/ip/residential/|/ip/static-ip/,P1,高,Claude对共享机房IP风控极严，需客观提示机场共享节点风险,Bing/Google SERP调研,待验证,2026-12-05,published
+Gemini机场,G-AI与流媒体,AI地区解锁,/knowledge/ai-and-streaming-access/,/ip/native-ip/|/airport/recommend/,P1,中,Gemini对节点所在国家/地区有明确限制（需避开港/俄等受限区域）,Bing/Google SERP调研,待验证,2026-12-05,published
+Netflix机场,G-AI与流媒体,流媒体解锁,/knowledge/ai-and-streaming-access/,/ip/native-ip/|/routes/iepl/,P1,高,区分仅自制剧与全库非自制剧解锁，以及DNS解锁与原生IP解锁的技术差异,Bing/Google SERP调研,待验证,2026-12-05,published
+Disney+机场,G-AI与流媒体,流媒体解锁,/knowledge/ai-and-streaming-access/,/ip/native-ip/|/routes/bgp/,P1,中,覆盖Disney+地区库与带宽码率要求,Bing/Google SERP调研,待验证,2026-12-05,published
+机场订阅,H-教程与故障,基础概念+操作,/guides/subscription-and-import/,/clients/|/troubleshooting/,P0,高,新手核心词，解释订阅链接原理、Base64/YAML/sing-box格式差异与安全保管,Bing/Google SERP调研,待验证,2026-12-05,published
+订阅链接导入,H-教程与故障,实操步骤,/guides/subscription-and-import/,/clients/clash-verge/|/clients/shadowrocket/,P1,高,覆盖一键导入、手动粘贴与UA不匹配导致的解析失败,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash订阅,H-教程与故障,YAML格式与转换,/guides/subscription-and-import/,/clients/clash-verge/|/clients/clash-meta/,P1,高,解释Clash YAML结构、覆写与安全使用订阅转换的注意事项,Bing/Google SERP调研,待验证,2026-12-05,published
+机场节点更新,H-教程与故障,日常维护,/guides/subscription-and-import/,/troubleshooting/,P2,中,解释自动更新周期与订阅地址被污染时的应急处理,Bing/Google SERP调研,待验证,2026-12-05,published
+客户端兼容性,H-教程与故障,协议与内核适配,/clients/,/protocol/selection-guide/|/guides/subscription-and-import/,P2,低,解决旧客户端无法解析Hysteria2/VLESS-Reality订阅的常见困惑,Bing/Google SERP调研,待验证,2026-12-05,published
+机场连接失败,H-教程与故障,故障排查,/troubleshooting/,/troubleshooting/dns-and-tun-guide/|/guides/subscription-and-import/,P0,高,按时间同步、系统代理冲突、本地网络、订阅过期、入口异常五步排查,Bing/Google SERP调研,待验证,2026-12-05,published
+节点延迟,H-教程与故障,指标理解与排查,/lab/latency/,/lab/packet-loss/|/routes/peak-hours/,P1,中,核心区分TCPing、URL Test（HTTP延迟）与ICMP Ping差异，破解“假低延迟”误区,Bing/Google SERP调研,待验证,2026-12-05,published
+DNS问题,H-教程与故障,DNS泄露与污染,/troubleshooting/dns-and-tun-guide/,/troubleshooting/|/clients/clash-verge/,P1,中,涵盖Fake-IP、Redir-Host、DoH/DoT配置与浏览器安全DNS冲突排查,Bing/Google SERP调研,待验证,2026-12-05,published
+代理设置,H-教程与故障,系统代理配置,/troubleshooting/dns-and-tun-guide/,/platform/windows/|/platform/mac/,P1,中,讲解系统代理、PAC规则、环境变量代理与端口冲突处理,Bing/Google SERP调研,待验证,2026-12-05,published
+TUN模式,H-教程与故障,虚拟网卡接管,/troubleshooting/dns-and-tun-guide/,/clients/clash-verge/|/platform/windows/,P0,高,高频实操词，详解Wintun驱动、管理员权限、stack模式(system/gvisor/mixed)及与系统代理冲突,Bing/Google SERP调研,待验证,2026-12-05,published
+系统代理,H-教程与故障,代理模式对比,/troubleshooting/dns-and-tun-guide/,/platform/windows/|/platform/mac/,P1,中,对比系统代理与TUN模式在浏览器、终端、UWP应用与游戏中的接管范围,Bing/Google SERP调研,待验证,2026-12-05,published
+丢包率测试,H-教程与故障,网络质量指标,/lab/packet-loss/,/lab/latency/|/lab/testing-methodology/,P2,低,解释TCP重传、UDP丢包对视频卡顿和实时语音的影响及MTR排查思路,Bing/Google SERP调研,待验证,2026-12-05,published
+机场评测方法,I-评测与可信度,方法论与透明度,/lab/testing-methodology/,/lab/|/editorial-policy/,P2,低,建立节点学院独立方法论与E-E-A-T信任锚点,Bing/Google SERP调研,待验证,2026-12-05,published
+机场倍率是什么意思,I-新手长尾,术语解释,/faq/,/airport/selection-guide/|/airport/value/,P1,中,解释0.5x/1x/2x/5x流量倍率计费规则，避免新手误判实际可用流量,Bing/Google SERP调研,待验证,2026-12-05,published
+机场跑路怎么防,I-新手长尾,风险控制,/airport/selection-guide/,/faq/|/airport/cheap/,P1,中,给出月付试错、主备双机、不轻信永久无限流量等务实策略,Bing/Google SERP调研,待验证,2026-12-05,published
+Clash规则分流怎么设置,I-新手长尾,进阶配置,/guides/subscription-and-import/,/clients/clash-verge/|/troubleshooting/dns-and-tun-guide/,P1,中,解释Rule/Global/Direct模式、GeoIP/GeoSite分流逻辑,Bing/Google SERP调研,待验证,2026-12-05,published
+Fake-IP是什么,I-新手长尾,技术原理解析,/troubleshooting/dns-and-tun-guide/,/clients/clash-meta/|/faq/,P2,低,解释198.18.0.1/16保留段映射机制及对局域网设备/游戏的注意事项,Bing/Google SERP调研,待验证,2026-12-05,published
+机场限速怎么判断,I-新手长尾,排障与验证,/lab/speed-test/,/routes/peak-hours/|/lab/packet-loss/,P2,低,区分本地宽带瓶颈、运营商QoS限速与机场节点限速的排查框架,Bing/Google SERP调研,待验证,2026-12-05,published
+机场和VPN有什么区别,I-新手长尾,新手科普,/ladder/recommend/,/knowledge/|/faq/,P1,高,从协议架构、客户端生态、分流能力与适用场景客观对比传统商业VPN与机场订阅,Bing/Google SERP调研,待验证,2026-12-05,published
+机场节点延迟低但打不开网页,I-新手长尾,高频故障,/troubleshooting/,/troubleshooting/dns-and-tun-guide/|/lab/latency/,P1,中,剖析TCPing仅测入口握手延迟、落地异常或DNS污染的典型现象,Bing/Google SERP调研,待验证,2026-12-05,published
+macOS终端怎么走代理,I-新手长尾,开发者场景,/platform/mac/,/platform/linux/|/troubleshooting/dns-and-tun-guide/,P2,中,提供http_proxy/https_proxy/all_proxy与TUN模式两种方案,Bing/Google SERP调研,待验证,2026-12-05,published
+iOS小火箭订阅更新失败,I-新手长尾,高频故障,/clients/shadowrocket/,/troubleshooting/|/guides/subscription-and-import/,P1,中,覆盖关闭代理更新、本地网络切换与订阅链接重置步骤,Bing/Google SERP调研,待验证,2026-12-05,published
+流媒体DNS解锁原理,I-新手长尾,技术原理,/knowledge/ai-and-streaming-access/,/ip/native-ip/|/troubleshooting/dns-and-tun-guide/,P2,低,客观区分原生IP直接解锁与SNI Proxy/DNS转发解锁的稳定性差异,Bing/Google SERP调研,待验证,2026-12-05,published
+机场同时在线设备数限制,I-新手长尾,选购参数,/airport/selection-guide/,/brands/|/faq/,P2,低,解释IP数限制与设备数限制的差异及路由端透明代理的合规注意,Bing/Google SERP调研,待验证,2026-12-05,published
+单线程测速和多线程测速区别,I-新手长尾,测速科普,/lab/speed-test/,/lab/testing-methodology/,P2,低,解释为何看4K视频更依赖单线程峰值而非多线程叠加带宽,Bing/Google SERP调研,待验证,2026-12-05,published

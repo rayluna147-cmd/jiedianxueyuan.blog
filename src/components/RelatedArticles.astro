@@ -1,0 +1,57 @@
+---
+export interface RelatedItem {
+  title: string;
+  description: string;
+  href: string;
+  sectionLabel: string;
+}
+
+export interface Props {
+  items: RelatedItem[];
+  title?: string;
+}
+
+const { items, title = '延伸阅读与相关专题' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="related-block" aria-label={title}>
+    <h2>{title}</h2>
+    <div class="editorial-grid grid-3">
+      {items.map((item) => (
+        <a href={item.href} class="editorial-card related-card">
+          <span class="badge badge-brand">{item.sectionLabel}</span>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-block {
+    margin-top: 2.8rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule-color);
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    color: var(--ink-primary);
+  }
+
+  .related-card h3 {
+    margin: 0;
+    font-size: 1.06rem;
+  }
+
+  .related-card p {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+</style>

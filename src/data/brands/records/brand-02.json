@@ -1,0 +1,131 @@
+{
+  "brandId": "NA-BRAND-002",
+  "brandName": "极连云",
+  "slug": "jilianyun",
+  "aliases": ["极连云机场", "JLY", "极连云 JLY888"],
+  "description": "节点学院首批收录排名第 2 的机场品牌。拥有六家中最完整的计费形态：既有首推 96 元/年（每月 60G）限时年付，也提供 18 元 100G 至 122 元 1T 月付，更独家具备 399 元 600G 不限时流量包。",
+  "operationHistory": "待核验",
+  "plans": [
+    {
+      "name": "限时年付套餐（首推）",
+      "priceCny": 96,
+      "billingCycle": "年付（每月重置 60G）",
+      "trafficGb": 60,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 96 元/年（折合 8 元/月），每月 60G 流量，单月额度比 50G 小包更宽裕；可叠加优惠码 JLY888。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "基础套餐",
+      "priceCny": 18,
+      "billingCycle": "月付",
+      "trafficGb": 100,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 18 元/月含 100G，适合常规轻中度用户按月试错。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "进阶套餐",
+      "priceCny": 32,
+      "billingCycle": "月付",
+      "trafficGb": 200,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 32 元/月含 200G（约 0.16 元/GB），主力办公档位。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "旗舰套餐",
+      "priceCny": 60,
+      "billingCycle": "月付",
+      "trafficGb": 500,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 60 元/月含 500G（约 0.12 元/GB），500G 档单价优势突出。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "尊享套餐",
+      "priceCny": 122,
+      "billingCycle": "月付",
+      "trafficGb": 1024,
+      "deviceLimit": "待核验",
+      "routeTier": "大流量主力档（待核验）",
+      "notes": "打折前 122 元/月含 1T 流量，在首批 1T 档位中价格极具竞争力。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "不限时套餐（按量）",
+      "priceCny": 399,
+      "billingCycle": "不限时（用完为止）",
+      "trafficGb": 600,
+      "deviceLimit": "待核验",
+      "routeTier": "按量容灾备用（待核验）",
+      "notes": "打折前 399 元含 600G 流量用完为止，适合低频使用或作为主力之外的长期备用。",
+      "sourceType": "user_provided"
+    }
+  ],
+  "pricing": {
+    "startingMonthlyCny": 18,
+    "currency": "CNY",
+    "priceRangeLabel": "年付 ¥96/年 · 月付 ¥18–¥122/月 · 不限时 ¥399/600G",
+    "hasPayAsYouGo": true,
+    "sourceType": "user_provided"
+  },
+  "traffic": {
+    "monthlyMinGb": 60,
+    "monthlyMaxGb": 1024,
+    "summary": "60G/月（年付）至 1T/月，另含 600G 不限时包",
+    "multiplierNote": "节点倍率规则待核验",
+    "sourceType": "user_provided"
+  },
+  "trafficCycle": "月付按月重置；年付每月重置 60G；不限时包用完为止",
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "routes": ["BGP中转", "中转线路"],
+  "nodeRegions": ["香港（待核验）", "日本（待核验）", "新加坡（待核验）", "美国（待核验）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "streamingSupport": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "aiCompatibility": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "concurrentDevices": "待核验",
+  "customerService": "待核验",
+  "affiliateUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "officialWebsite": "https://haozevpn02.jlyvipaff.com/",
+  "couponCode": "JLY888",
+  "recommendedPlanNote": "首推限时年付套餐：96元/年（每月 60G）；大流量用户重点关注 60元 500G / 122元 1T，备用需求看 399元 600G 不限时包。",
+  "rankingReason": "排在第 2 位紧随光年梯之后，核心优势在于计费形态覆盖面最全：既有限时年付（96 元/年每月 60G，单 GB 仅 0.133 元）解决低价长持痛点，又在 500G（60 元）和 1T（122 元）大流量档明显压低了月付单价，还提供了首批六家中唯一明确标注的 399 元 600G 不限时按量包。之所以位居第 2，主要是入门月付 18 元 100G 略低于光年梯的 18 元 120G，且年付起步总价略高 7 元。",
+  "reviewPath": "/reviews/jilianyun/",
+  "sourceRecords": [
+    {
+      "field": "品牌名称、跳转链接、优惠码与套餐价格",
+      "sourceType": "user_provided",
+      "reference": "站长提交的品牌合作与折前资费清单",
+      "recordedAt": "2026-12-05"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-05",
+  "featured": true,
+  "commercialSlot": 2,
+  "isSponsored": true,
+  "disclosureLabel": "商业推广合作 · 优惠码 JLY888 · 排序第 2 位",
+  "categoryTags": ["recommend", "value", "cheap", "stable"],
+  "intendedPositioning": "首批第 2 名 · 全计费形态覆盖（96元年付 + 大流量低单价 + 不限时包）",
+  "testRecords": [],
+  "changeLog": [
+    {
+      "date": "2026-12-05",
+      "summary": "录入极连云真实品牌名称、推广链接、优惠码 JLY888 及 6 档完整套餐，确立首批排名第 2 位。",
+      "sourceType": "user_provided"
+    }
+  ]
+}

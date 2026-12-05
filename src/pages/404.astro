@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="404 页面未找到"
+  description="您访问的页面不存在或已迁移，请返回节点学院首页或使用全站搜索。"
+  canonicalPath="/404"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container" style="text-align:center;padding:3rem 0;">
+      <div class="eyebrow" style="justify-content:center;">HTTP 404 · PAGE NOT FOUND</div>
+      <h1>页面未找到或已迁移</h1>
+      <p style="max-width:52ch;margin:0 auto 2rem;color:var(--ink-secondary);">
+        请检查 URL 拼写，或通过以下核心入口继续浏览节点学院知识库。
+      </p>
+      <div style="display:flex;justify-content:center;gap:0.75rem;flex-wrap:wrap;">
+        <a href="/" class="btn btn-primary">返回首页</a>
+        <a href="/airport/recommend/" class="btn btn-outline">机场推荐专题</a>
+        <a href="/brands/" class="btn btn-ghost">品牌数据库</a>
+        <a href="/sitemap/" class="btn btn-ghost">HTML 网站地图</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

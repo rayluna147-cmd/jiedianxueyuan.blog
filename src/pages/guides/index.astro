@@ -1,0 +1,54 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '知识学院', href: '/knowledge/' },
+  { label: '新手入门指南', href: '/guides/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('新手入门指南', '从零开始理解机场订阅、客户端导入与规则分流。', buildCanonical('/guides/')),
+];
+---
+
+<BaseLayout
+  title="新手入门指南 — 订阅链接、规则分流与机场选购基础"
+  description="节点学院新手入门指南：按步骤学习机场订阅原理、订阅导入、多平台客户端配置、线路选型与安全防坑。"
+  canonicalPath="/guides/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">BEGINNER GUIDES</div>
+      <h1>新手入门指南</h1>
+      <p class="section-lead">按从基础概念到实操配置的推荐阅读路径：</p>
+
+      <div class="editorial-grid grid-2" style="margin-top:1.8rem;">
+        <a href="/guides/subscription-and-import/" class="editorial-card">
+          <span class="badge badge-brand">必修 01</span>
+          <h2 style="font-size:1.25rem;margin:0.6rem 0 0.4rem;">机场订阅链接导入、格式转换与节点更新全指南</h2>
+          <p style="color:var(--ink-secondary);margin:0;">详解 Base64、Clash YAML、sing-box JSON 订阅差异、自动更新设置与订阅地址安全保管。</p>
+        </a>
+        <a href="/airport/selection-guide/" class="editorial-card">
+          <span class="badge badge-brand">必修 02</span>
+          <h2 style="font-size:1.25rem;margin:0.6rem 0 0.4rem;">机场怎么选？月付试错、主备双机与防跑路清单</h2>
+          <p style="color:var(--ink-secondary);margin:0;">建立不盲从广告的理性选型步骤，掌握三网运营商匹配与预算控制。</p>
+        </a>
+        <a href="/ladder/recommend/" class="editorial-card">
+          <span class="badge badge-brand">必修 03</span>
+          <h2 style="font-size:1.25rem;margin:0.6rem 0 0.4rem;">梯子推荐与传统 VPN / 机场订阅本质区别</h2>
+          <p style="color:var(--ink-secondary);margin:0;">清晰界定商业 VPN 客户端与基于开源协议的机场订阅架构差异。</p>
+        </a>
+        <a href="/platform/" class="editorial-card">
+          <span class="badge badge-brand">必修 04</span>
+          <h2 style="font-size:1.25rem;margin:0.6rem 0 0.4rem;">五大操作系统客户端安装与配置教程</h2>
+          <p style="color:var(--ink-secondary);margin:0;">直达 Windows、macOS、Android、iOS 与 Linux 平台实操指南。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

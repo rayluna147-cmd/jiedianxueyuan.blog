@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ProtocolCard from '@components/ProtocolCard.astro';
+import ProtocolMatrix from '@components/ProtocolMatrix.astro';
+import { PROTOCOL_TOPICS } from '@data/protocols';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '协议百科', href: '/protocol/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('代理协议百科', '全面解析 Shadowsocks、SSR、V2Ray/VLESS、Trojan 与 sing-box 的技术机制与选型建议。', buildCanonical('/protocol/')),
+];
+---
+
+<BaseLayout
+  title="协议百科 — SS、SSR、V2Ray、Trojan 与 sing-box 深度对比"
+  description="系统介绍主流代理传输协议与通用内核：Shadowsocks、SSR、V2Ray/Xray (VMess/VLESS-Reality)、Trojan 与 sing-box，附性能与适用场景对比表。"
+  canonicalPath="/protocol/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">PROTOCOL ENCYCLOPEDIA</div>
+      <h1>代理协议与内核百科</h1>
+      <p class="section-lead">
+        协议决定加密封装、伪装特征与弱网对抗策略，但必须结合底层线路架构与客户端生态来评估。
+      </p>
+
+      <div style="margin:1.5rem 0;">
+        <a href="/protocol/selection-guide/" class="btn btn-primary">阅读协议选型决策指南 →</a>
+      </div>
+
+      <ProtocolMatrix />
+
+      <div class="editorial-grid grid-3" style="margin-top:2rem;">
+        {PROTOCOL_TOPICS.map((proto) => <ProtocolCard protocol={proto} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,121 @@
+{
+  "brandId": "NA-BRAND-006",
+  "brandName": "可信云",
+  "slug": "kexinyun",
+  "aliases": ["可信云机场", "Kosing", "可信云 kxy80"],
+  "description": "节点学院首批收录排名第 6 的机场品牌。月付档位覆盖 15 元 60G 至 200 元 1.2T（1200G），在 25 元 150G、50 元 300G、100 元 600G 与 200 元 1.2T 形成规整的翻倍梯度，支持优惠码 kxy80。",
+  "operationHistory": "待核验",
+  "plans": [
+    {
+      "name": "月付小包",
+      "priceCny": 15,
+      "billingCycle": "月付",
+      "trafficGb": 60,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 15 元/月含 60G，比同为 15 元的 50G 档多出 10G。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "基础版",
+      "priceCny": 25,
+      "billingCycle": "月付",
+      "trafficGb": 150,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 25 元/月含 150G（约 0.167 元/GB），在 25 元档位流量给得最足。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "标准版",
+      "priceCny": 50,
+      "billingCycle": "月付",
+      "trafficGb": 300,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 50 元/月含 300G（约 0.167 元/GB）。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "专业版",
+      "priceCny": 100,
+      "billingCycle": "月付",
+      "trafficGb": 600,
+      "deviceLimit": "待核验",
+      "routeTier": "大流量档（待核验）",
+      "notes": "打折前 100 元/月含 600G（约 0.167 元/GB）。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "旗舰版",
+      "priceCny": 200,
+      "billingCycle": "月付",
+      "trafficGb": 1200,
+      "deviceLimit": "待核验",
+      "routeTier": "超大流量档（待核验）",
+      "notes": "打折前 200 元/月含 1.2T 流量（约 0.167 元/GB），适合月消耗超 1T 的重度用户。",
+      "sourceType": "user_provided"
+    }
+  ],
+  "pricing": {
+    "startingMonthlyCny": 15,
+    "currency": "CNY",
+    "priceRangeLabel": "月付 ¥15–¥200/月（折前，最高 1.2T）",
+    "hasPayAsYouGo": false,
+    "sourceType": "user_provided"
+  },
+  "traffic": {
+    "monthlyMinGb": 60,
+    "monthlyMaxGb": 1200,
+    "summary": "60G/月 至 1.2T/月",
+    "multiplierNote": "节点倍率规则待核验",
+    "sourceType": "user_provided"
+  },
+  "trafficCycle": "月付按月重置",
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "routes": ["BGP中转", "中转线路"],
+  "nodeRegions": ["香港（待核验）", "日本（待核验）", "新加坡（待核验）", "美国（待核验）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "streamingSupport": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "aiCompatibility": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "concurrentDevices": "待核验",
+  "customerService": "待核验",
+  "affiliateUrl": "https://everett7623.kosingaff.com//#/?code=4PQnpXx6",
+  "officialWebsite": "https://everett7623.kosingaff.com/",
+  "couponCode": "kxy80",
+  "recommendedPlanNote": "轻度试水看 15元 60G 月付小包，常规主力看 25元 150G 基础版，重度流量看 200元 1.2T；支持优惠码 kxy80。",
+  "rankingReason": "排在第 6 位并非因为套餐没有亮点——恰恰相反，可信云 25 元 150G 到 200 元 1.2T 的线性单价非常工整（约 0.167 元/GB），在 150G 与 1.2T 档颇有吸引力。将其放在首批第 6 位，是因为其缺少光年梯/极连云那样的百元内限时年付小包与不限时按量包，且大流量高阶档没有递减单价优势（600G 需 100 元、1.2T 需 200 元，而极连云 500G 仅 60 元、1T 仅 122 元），因此综合推荐顺位排在第六。",
+  "reviewPath": "/reviews/kexinyun/",
+  "sourceRecords": [
+    {
+      "field": "品牌名称、跳转链接、优惠码与套餐价格",
+      "sourceType": "user_provided",
+      "reference": "站长提交的品牌合作与折前资费清单",
+      "recordedAt": "2026-12-05"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-05",
+  "featured": true,
+  "commercialSlot": 6,
+  "isSponsored": true,
+  "disclosureLabel": "商业推广合作 · 优惠码 kxy80 · 排序第 6 位",
+  "categoryTags": ["recommend", "value", "cheap"],
+  "intendedPositioning": "首批第 6 名 · 15元60G入门至200元1.2T线性大流量档",
+  "testRecords": [],
+  "changeLog": [
+    {
+      "date": "2026-12-05",
+      "summary": "录入可信云真实品牌名称、推广链接、优惠码 kxy80 及 5 档月付套餐，确立首批排名第 6 位。",
+      "sourceType": "user_provided"
+    }
+  ]
+}

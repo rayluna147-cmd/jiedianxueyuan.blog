@@ -1,0 +1,109 @@
+---
+export interface TocHeading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+export interface Props {
+  headings: TocHeading[];
+}
+
+const { headings } = Astro.props;
+const filtered = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{filtered.length > 0 && (
+  <aside class="vp-toc" aria-label="本页内容">
+    <div class="vp-toc-title">本页内容</div>
+    <nav>
+      <ol class="vp-toc-list">
+        {filtered.map((h) => (
+          <li class={`toc-depth-${h.depth}`}>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </aside>
+)}
+
+<style>
+  .vp-toc {
+    position: sticky;
+    top: calc(var(--nav-height) + 28px);
+    max-height: calc(100vh - var(--nav-height) - 48px);
+    overflow-y: auto;
+    padding-left: 1rem;
+    border-left: 1px solid var(--border-subtle);
+  }
+
+  .vp-toc-title {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.65rem;
+  }
+
+  .vp-toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .vp-toc-list a {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    padding: 0.22rem 0 0.22rem 0.7rem;
+    margin-left: -1rem;
+    border-left: 2px solid transparent;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .toc-depth-3 a {
+    padding-left: 1.35rem;
+    font-size: 0.76rem;
+  }
+
+  .vp-toc-list a:hover {
+    color: var(--ink-primary);
+  }
+
+  .vp-toc-list a.is-active {
+    color: var(--brand);
+    border-left-color: var(--brand);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'));
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const map = new Map<string, HTMLAnchorElement>();
+    tocLinks.forEach((a) => map.set(a.dataset.tocLink || '', a));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            tocLinks.forEach((l) => l.classList.remove('is-active'));
+            map.get(id)?.classList.add('is-active');
+          }
+        });
+      },
+      { rootMargin: '-88px 0px -72% 0px', threshold: 0 }
+    );
+
+    tocLinks.forEach((a) => {
+      const target = document.getElementById(a.dataset.tocLink || '');
+      if (target) observer.observe(target);
+    });
+  }
+</script>

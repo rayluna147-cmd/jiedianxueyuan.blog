@@ -1,0 +1,72 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FAQ from '@components/FAQ.astro';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '知识学院', href: '/knowledge/' },
+  { label: '常见问题 FAQ', href: '/faq/' },
+];
+
+const faqItems = [
+  {
+    question: '“机场”和传统商业 VPN 有什么本质区别？',
+    answer: '传统商业 VPN 多使用 WireGuard/OpenVPN 等标准协议并提供自家封闭客户端，偏向全局加密；中文语境下的“机场”通常指提供 Shadowsocks、Trojan、VLESS 等开源代理协议节点的订阅服务商，用户可自由选择 Clash Verge Rev、Shadowrocket、sing-box 等第三方客户端并配置精细化国内外分流规则。',
+  },
+  {
+    question: '机场节点后面的“0.5x”“1x”“2x”“5x”倍率是什么意思？',
+    answer: '倍率指流量计费系数。例如通过 2x 倍率节点下载 1GB 数据，系统会扣除 2GB 套餐流量；通过 0.5x 节点下载 1GB 仅扣除 0.5GB。选购前务必核实常用主力节点是否为 1x，避免“名义大流量、实际高倍率消耗”。',
+  },
+  {
+    question: '新手如何最大程度防范机场跑路或突然维护失联？',
+    answer: '遵循三条原则：第一，新品牌首次试用坚持月付或小额按量包，拒绝大额年付或所谓“永久无限流量”；第二，采用“主备双机”策略（1 家主力中转/专线 + 1 家便宜按量备用）；第三，保存服务商多个官方通知渠道，不将重要业务依赖单一出口。',
+  },
+  {
+    question: '同时在线设备数限制与 IP 数限制有何区别？',
+    answer: '部分机场限制“同时在线客户端 IP 数”（例如限 3 个公网出口 IP），同一家庭 Wi-Fi 下多台设备对外共享 1 个宽带公网 IP 时往往计为 1 个 IP；而严格按设备连接数审计的面板会限制终端总数。多设备或软路由用户购买前需核对具体条款。',
+  },
+  {
+    question: 'Clash for Windows (CFW) 和原版 Clash 还能继续用吗？',
+    answer: '原版 Clash 内核与 Clash for Windows 均已于 2023 年底停止维护。旧版软件不再获得安全更新，且不支持 VLESS-Reality、Hysteria2、TUIC 等现代协议；同时第三方来路不明的“汉化版”存在极高木马风险。桌面端建议直接迁移至开源活跃的 Clash Verge Rev 或 sing-box。',
+  },
+  {
+    question: '原生 IP、家宽 IP 和住宅 IP 是一回事吗？',
+    answer: '不是。原生 IP 仅表示 RIR 注册地与物理机房所在地一致，绝大多数原生 IP 仍属于数据中心机房段；家宽/住宅 IP 指向 ISP 分配给民用宽带的 ASN 段。即便节点标称住宅 IP，只要多人共享同一出口，仍可能触发高风控平台（如 Claude、跨境店铺）的关联限制。',
+  },
+  {
+    question: 'Fake-IP 模式有什么作用？会带来哪些副作用？',
+    answer: 'Fake-IP 会向本地应用返回一个 198.18.0.1/16 保留段虚拟地址，将真实域名解析推迟到远端代理节点执行，从而显著减少本地 DNS 污染与首包等待。副作用是部分依赖真实 IP 的局域网设备、企业内网域名或联机游戏需要将其域名加入 fake-ip-filter 放行列表。',
+  },
+  {
+    question: '为什么不建议只看单次测速截图就判断机场稳定性？',
+    answer: '单次平峰（如凌晨或工作日上午）测速很容易跑满本地千兆宽带，但真正决定日常体验的是晚高峰（20:00–23:30）的丢包率、单线程吞吐和抖动表现。缺乏测试时间、运营商与测试方法的单张测速图不能证明长期稳定性。',
+  },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildFaqJsonLd(faqItems)!,
+];
+---
+
+<BaseLayout
+  title="常见问题 FAQ — 机场倍率、防跑路、客户端迁移与核心术语解答"
+  description="节点学院高频常见问题全集：系统解答机场与 VPN 区别、流量倍率、并发设备限制、CFW 停更迁移、Fake-IP 及防跑路策略。"
+  canonicalPath="/faq/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">FREQUENTLY ASKED QUESTIONS</div>
+      <h1>节点学院 · 常见问题 FAQ</h1>
+      <p class="section-lead">
+        汇总中文用户在机场选购、线路理解、客户端配置与排障过程中最高频的 8 类核心问题，持续增补修订。
+      </p>
+
+      <FAQ items={faqItems} title="核心问答" />
+    </div>
+  </section>
+</BaseLayout>

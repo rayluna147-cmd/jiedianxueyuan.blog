@@ -1,0 +1,545 @@
+---
+import { MAIN_NAV, SITE } from '@data/site';
+
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+}
+
+const TOP_LINKS = MAIN_NAV.filter((item) => item.href !== '/');
+---
+
+<header class="vp-nav">
+  <div class="vp-nav-inner">
+    <div class="vp-nav-left">
+      <a href="/" class="vp-brand" aria-label={SITE.fullTitle}>
+        <span class="vp-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="26" height="26" fill="none">
+            <rect width="28" height="28" rx="7" fill="#2563EB" />
+            <path d="M6.5 18.5L11.5 10L16 16.5L21.5 9" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="21.5" cy="9" r="2.2" fill="#93C5FD" />
+          </svg>
+        </span>
+        <span class="vp-brand-title">{SITE.name}</span>
+      </a>
+
+      <button
+        type="button"
+        class="vp-search-btn"
+        id="header-search-trigger"
+        aria-label="打开全站搜索"
+      >
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" />
+          <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+        </svg>
+        <span class="vp-search-label">搜索</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+    </div>
+
+    <div class="vp-nav-right">
+      <nav class="vp-desktop-nav" aria-label="主导航">
+        <ul class="vp-nav-list">
+          {TOP_LINKS.map((item) => (
+            <li class={`vp-nav-item ${item.children ? 'has-dropdown' : ''}`}>
+              <a href={item.href} class={`vp-nav-link ${isActive(item.href) ? 'is-active' : ''}`}>
+                {item.label}
+              </a>
+              {item.children && (
+                <div class="vp-dropdown">
+                  {item.children.map((child) => (
+                    <a href={child.href} class="vp-dropdown-item">
+                      <span>{child.label}</span>
+                      {child.description && <small>{child.description}</small>}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <span class="vp-divider" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="vp-theme-toggle"
+        id="theme-toggle-btn"
+        aria-label="切换浅色或深色主题"
+        title="切换浅色 / 深色主题"
+      >
+        <span class="theme-sun" aria-hidden="true">☀</span>
+        <span class="theme-moon" aria-hidden="true">☾</span>
+      </button>
+
+      <button
+        type="button"
+        class="vp-mobile-btn"
+        id="mobile-menu-open"
+        aria-label="打开导航菜单"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div class="mobile-drawer" id="mobile-nav-drawer" hidden aria-hidden="true">
+  <div class="mobile-drawer-backdrop" data-close-drawer></div>
+  <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="移动端导航">
+    <div class="mobile-drawer-header">
+      <span class="vp-brand-title">{SITE.name} Wiki</span>
+      <button type="button" class="drawer-close-btn" id="mobile-menu-close" aria-label="关闭导航">✕</button>
+    </div>
+    <nav class="mobile-nav-body" aria-label="移动端主导航">
+      {MAIN_NAV.map((item) => (
+        <div class="mobile-nav-group">
+          <a href={item.href} class={`mobile-nav-top ${isActive(item.href) ? 'is-active' : ''}`}>
+            {item.label}
+          </a>
+          {item.children && (
+            <div class="mobile-nav-children">
+              {item.children.map((child) => (
+                <a href={child.href} class="mobile-nav-child">{child.label}</a>
+              ))}
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<!-- Global Search Modal -->
+<div class="search-modal" id="global-search-modal" hidden aria-hidden="true">
+  <div class="search-modal-backdrop" data-close-search></div>
+  <div class="search-modal-dialog" role="dialog" aria-modal="true" aria-label="全站实时搜索">
+    <div class="search-input-row">
+      <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" />
+        <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round" />
+      </svg>
+      <input
+        type="search"
+        id="global-search-input"
+        placeholder="搜索光年梯、极连云、Clash Verge Rev、IEPL、DNS 泄露..."
+        autocomplete="off"
+        aria-label="输入搜索关键词"
+      />
+      <button type="button" class="search-close-btn" data-close-search aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-suggestions">
+      <span class="suggest-label">热门：</span>
+      {SITE.popularSearches.map((term) => (
+        <button type="button" class="suggest-chip" data-suggest={term}>{term}</button>
+      ))}
+    </div>
+    <div class="search-results" id="global-search-results" role="listbox" aria-label="搜索结果">
+      <p class="search-empty-hint">输入关键词即时检索 77 个页面、6 家品牌评测与 45 篇万字文档。</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .vp-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    height: var(--nav-height);
+    background: var(--bg-nav);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .vp-nav-inner {
+    max-width: 1440px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(1rem, 2.5vw, 2rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .vp-nav-left,
+  .vp-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .vp-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--ink-primary);
+    flex-shrink: 0;
+  }
+
+  .vp-brand-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .vp-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 36px;
+    padding: 0 0.7rem;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .vp-search-btn:hover {
+    border-color: var(--brand);
+    color: var(--ink-primary);
+  }
+
+  .vp-search-btn kbd {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.1rem 0.35rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--ink-muted);
+  }
+
+  .vp-nav-list {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.15rem;
+  }
+
+  .vp-nav-item {
+    position: relative;
+  }
+
+  .vp-nav-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .vp-nav-link:hover,
+  .vp-nav-link.is-active {
+    color: var(--brand);
+  }
+
+  .vp-nav-link.is-active {
+    font-weight: 600;
+  }
+
+  .vp-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 240px;
+    padding: 0.5rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms ease;
+    z-index: 80;
+  }
+
+  .vp-nav-item:hover .vp-dropdown,
+  .vp-nav-item:focus-within .vp-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .vp-dropdown-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    color: var(--ink-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .vp-dropdown-item small {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .vp-dropdown-item:hover {
+    background: var(--bg-surface);
+    color: var(--brand);
+  }
+
+  .vp-divider {
+    width: 1px;
+    height: 18px;
+    background: var(--border-color);
+  }
+
+  .vp-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .vp-theme-toggle:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  :global(html.dark) .theme-sun { display: inline; }
+  :global(html.dark) .theme-moon { display: none; }
+  :global(html:not(.dark)) .theme-sun { display: none; }
+  :global(html:not(.dark)) .theme-moon { display: inline; }
+
+  .vp-mobile-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  /* Mobile Drawer */
+  .mobile-drawer { position: fixed; inset: 0; z-index: 100; }
+  .mobile-drawer-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+  .mobile-drawer-panel {
+    position: absolute; top: 0; right: 0; width: min(88vw, 340px); height: 100%;
+    background: var(--bg-page); border-left: 1px solid var(--border-color);
+    display: flex; flex-direction: column;
+  }
+  .mobile-drawer-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-color);
+  }
+  .drawer-close-btn {
+    background: var(--bg-surface); border: 1px solid var(--border-color);
+    border-radius: 8px; width: 32px; height: 32px; cursor: pointer; color: var(--ink-primary);
+  }
+  .mobile-nav-body { padding: 0.8rem 1.25rem 2rem; overflow-y: auto; }
+  .mobile-nav-group { padding: 0.65rem 0; border-bottom: 1px solid var(--border-subtle); }
+  .mobile-nav-top { display: block; font-size: 0.98rem; font-weight: 700; color: var(--ink-primary); margin-bottom: 0.35rem; }
+  .mobile-nav-top.is-active { color: var(--brand); }
+  .mobile-nav-children { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.25rem 0.6rem; padding-left: 0.4rem; }
+  .mobile-nav-child { font-size: 0.83rem; color: var(--ink-muted); padding: 0.2rem 0; }
+
+  /* Search Modal */
+  .search-modal {
+    position: fixed; inset: 0; z-index: 120;
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: clamp(2.5rem, 9vh, 6rem) 1rem 1rem;
+  }
+  .search-modal[hidden] { display: none; }
+  .search-modal-backdrop { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); }
+  .search-modal-dialog {
+    position: relative; width: min(100%, 640px);
+    background: var(--bg-page); border: 1px solid var(--border-color);
+    border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .search-input-row {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border-subtle);
+  }
+  .search-input-row input {
+    flex: 1; border: none; background: transparent; font-size: 0.96rem; color: var(--ink-primary); outline: none;
+  }
+  .search-close-btn {
+    font-family: var(--font-mono); font-size: 0.7rem; padding: 0.22rem 0.5rem;
+    border-radius: 6px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--ink-muted); cursor: pointer;
+  }
+  .search-suggestions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    padding: 0.7rem 1.1rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.78rem;
+  }
+  .suggest-label { color: var(--ink-muted); }
+  .suggest-chip {
+    background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 999px;
+    padding: 0.16rem 0.6rem; font-size: 0.76rem; color: var(--ink-secondary); cursor: pointer;
+  }
+  .suggest-chip:hover { border-color: var(--brand); color: var(--brand); }
+  .search-results { max-height: 52vh; overflow-y: auto; padding: 0.6rem 0.9rem 1rem; }
+  .search-empty-hint { color: var(--ink-muted); font-size: 0.88rem; margin: 0.6rem 0.3rem; }
+  :global(.search-result-item) {
+    display: block; padding: 0.7rem 0.85rem; border-radius: 10px; color: var(--ink-primary);
+  }
+  :global(.search-result-item:hover), :global(.search-result-item.is-selected) {
+    background: var(--bg-surface);
+  }
+  :global(.search-result-meta) { font-size: 0.72rem; font-weight: 600; color: var(--brand); display: block; }
+  :global(.search-result-title) { font-weight: 600; font-size: 0.94rem; display: block; }
+  :global(.search-result-desc) { font-size: 0.8rem; color: var(--ink-muted); display: block; margin-top: 2px; }
+
+  @media (max-width: 1080px) {
+    .vp-desktop-nav, .vp-divider { display: none; }
+    .vp-mobile-btn { display: inline-flex; }
+    .vp-search-btn kbd { display: none; }
+  }
+</style>
+
+<script>
+  // Theme Toggle
+  const themeBtn = document.getElementById('theme-toggle-btn');
+  themeBtn?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('na-theme', isDark ? 'dark' : 'light'); } catch {}
+  });
+
+  // Mobile drawer
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  function toggleDrawer(show: boolean) {
+    if (!drawer || !openBtn) return;
+    drawer.hidden = !show;
+    drawer.setAttribute('aria-hidden', String(!show));
+    openBtn.setAttribute('aria-expanded', String(show));
+    document.body.style.overflow = show ? 'hidden' : '';
+  }
+  openBtn?.addEventListener('click', () => toggleDrawer(true));
+  closeBtn?.addEventListener('click', () => toggleDrawer(false));
+  drawer?.querySelectorAll('[data-close-drawer]').forEach((el) => el.addEventListener('click', () => toggleDrawer(false)));
+
+  // Global search
+  interface SearchItem { title: string; description: string; url: string; category: string; keywords: string[]; }
+  const searchModal = document.getElementById('global-search-modal');
+  const searchInput = document.getElementById('global-search-input') as HTMLInputElement | null;
+  const searchResults = document.getElementById('global-search-results');
+  const searchTrigger = document.getElementById('header-search-trigger');
+  let searchIndex: SearchItem[] | null = null;
+  let activeIdx = -1;
+
+  async function loadSearchIndex(): Promise<SearchItem[]> {
+    if (searchIndex) return searchIndex;
+    try {
+      const res = await fetch('/search-index.json');
+      if (res.ok) { searchIndex = await res.json(); return searchIndex || []; }
+    } catch {}
+    return [];
+  }
+
+  function renderResults(query: string, items: SearchItem[]) {
+    if (!searchResults) return;
+    const q = query.trim().toLowerCase();
+    activeIdx = -1;
+    if (!q) {
+      searchResults.innerHTML = '<p class="search-empty-hint">输入关键词即时检索 77 个页面、6 家品牌评测与 45 篇万字文档。</p>';
+      return;
+    }
+    const terms = q.split(/\s+/).filter(Boolean);
+    const matched = items
+      .map((item) => {
+        const hay = `${item.title} ${item.description} ${item.category} ${item.keywords.join(' ')}`.toLowerCase();
+        let score = 0;
+        for (const t of terms) {
+          if (item.title.toLowerCase().includes(t)) score += 6;
+          if (item.keywords.some((k) => k.toLowerCase().includes(t))) score += 4;
+          if (hay.includes(t)) score += 2;
+        }
+        return { item, score };
+      })
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 12);
+
+    if (!matched.length) {
+      searchResults.innerHTML = `<p class="search-empty-hint">未找到与“${query.replace(/</g, '&lt;')}”匹配的内容。</p>`;
+      return;
+    }
+    searchResults.innerHTML = matched
+      .map(({ item }) => `<a class="search-result-item" role="option" href="${item.url}"><span class="search-result-meta">${item.category}</span><span class="search-result-title">${item.title}</span><span class="search-result-desc">${item.description}</span></a>`)
+      .join('');
+  }
+
+  async function openSearch(initialQuery = '') {
+    if (!searchModal || !searchInput) return;
+    searchModal.hidden = false;
+    searchModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    const items = await loadSearchIndex();
+    searchInput.value = initialQuery;
+    renderResults(initialQuery, items);
+    setTimeout(() => searchInput.focus(), 20);
+  }
+  function closeSearch() {
+    if (!searchModal) return;
+    searchModal.hidden = true;
+    searchModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  searchTrigger?.addEventListener('click', () => openSearch());
+  searchModal?.querySelectorAll('[data-close-search]').forEach((el) => el.addEventListener('click', closeSearch));
+  searchModal?.querySelectorAll<HTMLButtonElement>('[data-suggest]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const q = btn.dataset.suggest || '';
+      if (searchInput) { searchInput.value = q; renderResults(q, await loadSearchIndex()); searchInput.focus(); }
+    });
+  });
+  searchInput?.addEventListener('input', async () => renderResults(searchInput.value, await loadSearchIndex()));
+  searchInput?.addEventListener('keydown', (e) => {
+    const links = searchResults?.querySelectorAll<HTMLAnchorElement>('.search-result-item');
+    if (!links || !links.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = (activeIdx + 1) % links.length; }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = (activeIdx - 1 + links.length) % links.length; }
+    else if (e.key === 'Enter' && activeIdx >= 0) { e.preventDefault(); window.location.href = links[activeIdx].href; return; }
+    else return;
+    links.forEach((l, i) => l.classList.toggle('is-selected', i === activeIdx));
+    links[activeIdx]?.scrollIntoView({ block: 'nearest' });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeSearch(); toggleDrawer(false); }
+    if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) && !(document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement)) {
+      e.preventDefault(); openSearch();
+    }
+  });
+  (window as unknown as { openNodeAcademySearch?: (q?: string) => void }).openNodeAcademySearch = openSearch;
+</script>

@@ -1,0 +1,34 @@
+---
+import { PROTOCOL_TOPICS } from '@data/protocols';
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>协议 / 平台</th>
+        <th>分类</th>
+        <th>维护状态</th>
+        <th>性能与功耗开销</th>
+        <th>抗探测与隐蔽特征</th>
+        <th>最佳适用场景</th>
+      </tr>
+    </thead>
+    <tbody>
+      {PROTOCOL_TOPICS.map((p) => (
+        <tr>
+          <td><strong><a href={p.href}>{p.name}</a></strong></td>
+          <td>{p.category}</td>
+          <td>
+            <span class={`badge ${p.maintenanceStatus === '已停止维护' ? 'badge-deprecated' : 'badge-brand'}`}>
+              {p.maintenanceStatus}
+            </span>
+          </td>
+          <td>{p.overhead}</td>
+          <td>{p.antiDetection}</td>
+          <td>{p.bestScenario}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

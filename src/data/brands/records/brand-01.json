@@ -1,0 +1,122 @@
+{
+  "brandId": "NA-BRAND-001",
+  "brandName": "光年梯",
+  "slug": "guangnianti",
+  "aliases": ["光年梯机场", "GNT", "光年梯 GNT80"],
+  "description": "节点学院首批收录排名第 1 的机场品牌。首推 89 元/年（每月 50G）限时年付小包，月付基础档 18 元 120G 的单 GB 成本在首批六家中优势明显，且支持使用优惠码 GNT80。",
+  "operationHistory": "待核验（尚未收录公开成立年份与域名变更记录）",
+  "plans": [
+    {
+      "name": "限时年付小包（首推）",
+      "priceCny": 89,
+      "billingCycle": "年付（每月重置 50G）",
+      "trafficGb": 50,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（线路明细待独立核验）",
+      "notes": "打折前 89 元/年（折合约 7.42 元/月），每月 50G 流量，适合轻中度主力或低成本长期备用；结账可叠加优惠码 GNT80。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "基础套餐",
+      "priceCny": 18,
+      "billingCycle": "月付",
+      "trafficGb": 120,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 18 元/月含 120G（约 0.15 元/GB），在同价位 18 元档比 100G 多出 20% 额度。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "晋级版",
+      "priceCny": 34,
+      "billingCycle": "月付",
+      "trafficGb": 220,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 34 元/月含 220G，适合高频流媒体与日常多终端办公。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "专业版",
+      "priceCny": 68,
+      "billingCycle": "月付",
+      "trafficGb": 450,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 68 元/月含 450G，满足重度开发下载与 4K 影音需求。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "至尊版",
+      "priceCny": 130,
+      "billingCycle": "月付",
+      "trafficGb": null,
+      "deviceLimit": "待核验",
+      "routeTier": "高阶大流量档（待核验）",
+      "notes": "打折前 130 元/月，具体月流量额度尚未提供，暂标待核验。",
+      "sourceType": "user_provided"
+    }
+  ],
+  "pricing": {
+    "startingMonthlyCny": 18,
+    "currency": "CNY",
+    "priceRangeLabel": "年付小包 ¥89/年 · 月付 ¥18–¥130/月（折前）",
+    "hasPayAsYouGo": false,
+    "sourceType": "user_provided"
+  },
+  "traffic": {
+    "monthlyMinGb": 50,
+    "monthlyMaxGb": 450,
+    "summary": "50G/月（年付小包）至 450G+/月",
+    "multiplierNote": "节点倍率规则待核验",
+    "sourceType": "user_provided"
+  },
+  "trafficCycle": "月付按月重置；限时年付小包每月重置 50G",
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "routes": ["BGP中转", "中转线路"],
+  "nodeRegions": ["香港（待核验）", "日本（待核验）", "新加坡（待核验）", "美国（待核验）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "streamingSupport": {
+    "status": "待核验",
+    "details": "Netflix / Disney+ 实际解锁情况需待本站独立节点采样后更新。",
+    "sourceType": "unverified"
+  },
+  "aiCompatibility": {
+    "status": "待核验",
+    "details": "ChatGPT / Claude / Gemini 可用性需待独立实测后记录。",
+    "sourceType": "unverified"
+  },
+  "concurrentDevices": "待核验",
+  "customerService": "待核验",
+  "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY",
+  "officialWebsite": "https://gnt001.gntvipaff.cc/",
+  "couponCode": "GNT80",
+  "recommendedPlanNote": "首推限时年付小包：89元/年（每月 50G），折合约 7.42元/月；月付党优先看 18元/月 120G 基础套餐。",
+  "rankingReason": "排在第 1 位主要基于三点可核对的账面与结构优势：其一，89 元/年（每月 50G）的限时年付小包把长期持有门槛压到了首批六家最低；其二，同样是 18 元月付入门档，光年梯给出 120G 流量，单 GB 折前成本约 0.15 元，比同价位 100G 档更宽裕；其三，从 50G 轻度年包到 120G/220G/450G/至尊版阶梯完整，叠加优惠码 GNT80 后整体试错成本最低。",
+  "reviewPath": "/reviews/guangnianti/",
+  "sourceRecords": [
+    {
+      "field": "品牌名称、跳转链接、优惠码与套餐价格",
+      "sourceType": "user_provided",
+      "reference": "站长提交的品牌合作与折前资费清单",
+      "recordedAt": "2026-12-05",
+      "note": "至尊版具体月流量数字暂未提供，保持 null/待核验；所有线路实测与解锁能力待独立采样。"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-05",
+  "featured": true,
+  "commercialSlot": 1,
+  "isSponsored": true,
+  "disclosureLabel": "商业推广合作 · 优惠码 GNT80 · 排序第 1 位",
+  "categoryTags": ["recommend", "value", "cheap", "stable"],
+  "intendedPositioning": "首批第 1 名 · 低门槛限时年付小包与高性价比 120G 月付主力",
+  "testRecords": [],
+  "changeLog": [
+    {
+      "date": "2026-12-05",
+      "summary": "录入光年梯真实品牌名称、推广链接、优惠码 GNT80 及折前全档套餐，确立首批排名第 1 位。",
+      "sourceType": "user_provided"
+    }
+  ]
+}

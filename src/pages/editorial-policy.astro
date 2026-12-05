@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '编辑原则与评测方法', href: '/editorial-policy/' },
+];
+---
+
+<BaseLayout
+  title="编辑原则、评测方法与数据来源标准"
+  description="节点学院编辑部公开的内容审核原则、六级数据来源分类、评测采样必填字段与更正机制。"
+  canonicalPath="/editorial-policy/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">EDITORIAL POLICY</div>
+      <h1>编辑原则、评测方法与数据来源标准</h1>
+      <h2>一、六级数据来源状态分类</h2>
+      <p>在品牌数据库与全部评测文章中，节点学院对每一项事实声明严格区分以下六种状态：</p>
+      <ol>
+        <li><strong>用户提供资料</strong>：由站长或合作方提交但尚未由编辑部独立复核的信息。</li>
+        <li><strong>品牌官方宣传</strong>：来自服务商官网、文档或公告的自述条款与参数，不等同于实测表现。</li>
+        <li><strong>历史记录</strong>：过往周期留存的套餐、价格或线路变更档案，用于追踪一致性。</li>
+        <li><strong>当前已核验资料</strong>：编辑部已通过公开官网、仓库或实测环境复核的基础信息。</li>
+        <li><strong>本站独立测试</strong>：严格按实验室采样规范完成的延迟、丢包与吞吐实测数据。</li>
+        <li><strong>尚未核实</strong>：暂缺可靠依据的字段，统一保留“待核验”标记，绝不估算填空。</li>
+      </ol>
+      <h2>二、独立测速记录必填字段</h2>
+      <p>
+        任何标注为“本站独立测试”的性能记录，必须同时保留：测试日期、测试地区、宽带运营商、测试设备、客户端版本、目标节点、测试方法、延迟（ms）、丢包率（%）、下载速率与上传速率。单次测试仅代表该采样窗口表现，不得作为长期稳定性承诺。
+      </p>
+      <h2>三、客户端与技术事实核查</h2>
+      <p>
+        涉及客户端维护状态与协议支持时，以 GitHub 官方仓库、App Store 页面及上游项目文档为主要依据。对已停止维护的软件（如原版 Clash、Clash for Windows），必须明确提示安全风险并提供活跃维护的替代迁移方案。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

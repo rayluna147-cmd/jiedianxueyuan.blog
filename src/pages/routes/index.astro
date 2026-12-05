@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import RouteDiagram from '@components/RouteDiagram.astro';
+import { ROUTE_TOPICS } from '@data/routes';
+import { IP_TOPICS } from '@data/ips';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '线路技术', href: '/routes/' },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd('跨境代理线路技术专题', '系统解析直连、中转、BGP、IPLC、IEPL、三网优化与晚高峰稳定性。', buildCanonical('/routes/')),
+];
+---
+
+<BaseLayout
+  title="线路技术专题 — 中转、BGP、直连、IPLC 与 IEPL 架构详解"
+  description="系统梳理跨境代理网络的核心线路架构：中转线路、BGP 多线网络、公网直连、IPLC/IEPL 专线、三网优化与晚高峰拥堵机制。"
+  canonicalPath="/routes/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">ROUTE ARCHITECTURE LAB</div>
+      <h1>线路技术专题</h1>
+      <p class="section-lead">
+        决定代理体验上限的核心因素往往不是协议名词，而是数据包从你的宽带跨越国际出口至落地机房所走的物理与逻辑路径。
+      </p>
+
+      <RouteDiagram />
+
+      <div class="editorial-grid grid-3">
+        {ROUTE_TOPICS.map((route) => (
+          <a href={route.href} class="editorial-card">
+            <span class="badge badge-brand">{route.tier}</span>
+            <h2 style="font-size:1.25rem;margin:0.65rem 0 0.45rem;">{route.name}</h2>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);">{route.summary}</p>
+            <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--brand-primary);margin-top:0.8rem;">
+              晚高峰表现：{route.peakStability} →
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule-color);">
+        <div class="eyebrow">IP ATTRIBUTES</div>
+        <h2>延伸阅读：落地 IP 属性专题</h2>
+        <div class="editorial-grid grid-4">
+          {IP_TOPICS.map((ip) => (
+            <a href={ip.href} class="editorial-card">
+              <h3 style="font-size:1.08rem;margin-bottom:0.4rem;">{ip.name}</h3>
+              <p style="font-size:0.86rem;color:var(--ink-secondary);margin:0;">{ip.summary}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

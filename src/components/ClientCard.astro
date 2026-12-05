@@ -1,0 +1,92 @@
+---
+import type { ClientProfile } from '@data/clients';
+
+export interface Props {
+  client: ClientProfile;
+}
+
+const { client } = Astro.props;
+const badgeClass =
+  client.maintenanceBadge === 'active'
+    ? 'badge-brand'
+    : client.maintenanceBadge === 'deprecated'
+      ? 'badge-deprecated'
+      : 'badge-accent';
+---
+
+<article class="editorial-card client-card" data-client-card data-platforms={client.platforms.join(',')}>
+  <div class="client-card-head">
+    <span class={`badge ${badgeClass}`}>{client.maintenanceStatus}</span>
+    <span class="client-license">{client.license}</span>
+  </div>
+  <h3 class="client-title">
+    <a href={client.href}>{client.name}</a>
+  </h3>
+  <p class="client-alias">{client.alias} · 内核：{client.core}</p>
+  <p class="client-summary">{client.summary}</p>
+  <div class="client-platforms">
+    {client.platforms.map((os) => <span class="badge">{os}</span>)}
+  </div>
+  <div class="client-card-foot">
+    <a href={client.href}>阅读完整百科与教程 →</a>
+  </div>
+</article>
+
+<style>
+  .client-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .client-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .client-license {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .client-title {
+    margin: 0;
+    font-size: 1.18rem;
+  }
+
+  .client-title a {
+    color: var(--ink-primary);
+  }
+
+  .client-alias {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--brand-primary);
+  }
+
+  .client-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .client-platforms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.25rem;
+  }
+
+  .client-card-foot {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--rule-color);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+</style>

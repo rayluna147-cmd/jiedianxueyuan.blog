@@ -1,0 +1,58 @@
+---
+export interface Props {
+  placeholder?: string;
+}
+
+const { placeholder = '搜索专题、线路、协议、客户端或品牌档案...' } = Astro.props;
+---
+
+<form class="inline-search" data-inline-search role="search">
+  <label class="sr-only" for="hero-search-input">全站搜索</label>
+  <input
+    id="hero-search-input"
+    type="search"
+    placeholder={placeholder}
+    autocomplete="off"
+  />
+  <button type="submit" class="btn btn-primary">检索知识库</button>
+</form>
+
+<style>
+  .inline-search {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--ink-primary);
+    border-radius: var(--radius-sm);
+    padding: 0.32rem;
+    max-width: 600px;
+  }
+
+  .inline-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.94rem;
+    color: var(--ink-primary);
+    outline: none;
+    min-width: 0;
+  }
+
+  .inline-search .btn {
+    flex-shrink: 0;
+    padding: 0.55rem 1.05rem;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-inline-search]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input');
+      const query = input?.value || '';
+      const opener = (window as unknown as { openNodeAcademySearch?: (q?: string) => void }).openNodeAcademySearch;
+      if (opener) opener(query);
+    });
+  });
+</script>

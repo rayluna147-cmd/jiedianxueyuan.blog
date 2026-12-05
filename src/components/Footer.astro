@@ -1,0 +1,116 @@
+---
+import { FOOTER_GROUPS, SITE } from '@data/site';
+---
+
+<footer class="vp-footer">
+  <div class="container">
+    <div class="vp-footer-grid">
+      <div class="vp-footer-brand">
+        <div class="vp-footer-title">{SITE.fullTitle}</div>
+        <p class="vp-footer-desc">
+          全平台中文代理线路与客户端知识库。坚持折前资费透明、商业合作披露与原理先行，每篇标注核验与更新日期。
+        </p>
+        <p class="vp-footer-legal">
+          商业披露：部分品牌跳转链接含推广合作（已标注 <code>rel="nofollow sponsored noopener"</code>）。
+        </p>
+      </div>
+      <div class="vp-footer-cols">
+        {FOOTER_GROUPS.map((group) => (
+          <div class="vp-footer-col">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.links.map((link) => (
+                <li><a href={link.href}>{link.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="vp-footer-bottom">
+      <span>© {new Date().getFullYear()} {SITE.fullTitle} · {SITE.domain}</span>
+      <span><a href="/disclosure/">推广与免责声明</a> · <a href="/sitemap/">网站地图</a> · <a href="/rss.xml">RSS</a></span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .vp-footer {
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-page);
+    padding: 3rem 0 2rem;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .vp-footer-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.2fr) 2fr;
+    gap: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .vp-footer-title {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--ink-primary);
+    margin-bottom: 0.6rem;
+  }
+
+  .vp-footer-desc {
+    line-height: 1.65;
+    max-width: 40ch;
+  }
+
+  .vp-footer-legal {
+    font-size: 0.78rem;
+    margin-bottom: 0;
+  }
+
+  .vp-footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(110px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .vp-footer-col h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-primary);
+    margin-bottom: 0.7rem;
+  }
+
+  .vp-footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .vp-footer-col li {
+    margin-bottom: 0.45rem;
+  }
+
+  .vp-footer-col a {
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+  }
+
+  .vp-footer-col a:hover {
+    color: var(--brand);
+  }
+
+  .vp-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding-top: 1.25rem;
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .vp-footer-grid { grid-template-columns: 1fr; }
+    .vp-footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

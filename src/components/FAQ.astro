@@ -1,0 +1,101 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  items: FaqItem[];
+  title?: string;
+}
+
+const { items, title = '常见问题 FAQ' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="faq-block" aria-label={title}>
+    <h2>{title}</h2>
+    <div class="faq-list">
+      {items.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-question">
+            <span>{item.question}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .faq-block {
+    margin-top: 2.8rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule-color);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+  }
+
+  .faq-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-sm);
+    padding: 0 1.2rem;
+  }
+
+  .faq-item[open] {
+    border-color: var(--brand-primary);
+  }
+
+  .faq-question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.02rem;
+    list-style: none;
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-icon {
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    color: var(--brand-primary);
+    transition: transform var(--transition-fast);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    color: var(--brand-accent);
+  }
+
+  .faq-answer {
+    padding-bottom: 1.05rem;
+    color: var(--ink-secondary);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    border-top: 1px solid var(--rule-color);
+    padding-top: 0.85rem;
+  }
+
+  .faq-answer p {
+    margin: 0;
+  }
+</style>

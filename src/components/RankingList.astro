@@ -1,0 +1,110 @@
+---
+import type { BrandRecord } from '@data/brands/schema';
+import { VERIFICATION_STATUS_LABELS } from '@data/brands/schema';
+
+export interface Props {
+  brands: BrandRecord[];
+}
+
+const { brands } = Astro.props;
+---
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>排名</th>
+        <th>品牌与优惠码</th>
+        <th>首推 / 核心折前套餐</th>
+        <th>排名原因摘要</th>
+        <th>核验状态（独立维度）</th>
+        <th>入口</th>
+      </tr>
+    </thead>
+    <tbody>
+      {brands.map((b, idx) => (
+        <tr>
+          <td>
+            <span class="rank-num">NO.{String(idx + 1).padStart(2, '0')}</span>
+            <span class="rank-sub">{b.isSponsored ? '商业合作' : '编辑收录'}</span>
+          </td>
+          <td>
+            <strong><a href={`/brands/${b.slug}/`}>{b.brandName}</a></strong>
+            {b.couponCode && (
+              <div class="rank-coupon">优惠码：<code>{b.couponCode}</code></div>
+            )}
+            <div class="rank-id">{b.brandId}</div>
+          </td>
+          <td>
+            <div>{b.pricing.priceRangeLabel}</div>
+            {b.recommendedPlanNote && <div class="rank-rec">{b.recommendedPlanNote}</div>}
+          </td>
+          <td class="rank-reason-cell">{b.rankingReason ?? b.intendedPositioning}</td>
+          <td>
+            <span class="badge badge-accent">{VERIFICATION_STATUS_LABELS[b.verificationStatus]}</span>
+          </td>
+          <td>
+            <div class="rank-actions">
+              {b.reviewPath && <a href={b.reviewPath} class="btn btn-primary btn-sm">评测</a>}
+              {b.affiliateUrl && (
+                <a
+                  href={b.affiliateUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener"
+                  class="btn btn-outline btn-sm"
+                >
+                  官网 ↗
+                </a>
+              )}
+            </div>
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .rank-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--brand-primary);
+    display: block;
+  }
+
+  .rank-sub,
+  .rank-id {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .rank-coupon {
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+  }
+
+  .rank-rec {
+    font-size: 0.8rem;
+    color: var(--brand-primary);
+    margin-top: 0.25rem;
+  }
+
+  .rank-reason-cell {
+    max-width: 340px;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+  }
+
+  .rank-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .btn-sm {
+    padding: 0.32rem 0.65rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+</style>

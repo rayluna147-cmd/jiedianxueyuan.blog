@@ -1,0 +1,254 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import PricingTable from '@components/PricingTable.astro';
+import Disclosure from '@components/Disclosure.astro';
+import { getAllBrands } from '@data/brands';
+import { DATA_SOURCE_LABELS, VERIFICATION_STATUS_LABELS, type BrandRecord } from '@data/brands/schema';
+import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildCanonical } from '@utils/seo';
+
+export function getStaticPaths() {
+  const brands = getAllBrands();
+  return brands.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const routePath = `/brands/${brand.slug}/`;
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '品牌数据库', href: '/brands/' },
+  { label: brand.brandName, href: routePath },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildArticleJsonLd({
+    type: 'Article',
+    title: `${brand.brandName} 品牌档案、套餐价格与优惠码`,
+    description: brand.description,
+    url: buildCanonical(routePath),
+    dateModified: brand.lastUpdated,
+    keywords: [brand.brandName, ...(brand.couponCode ? [brand.couponCode] : []), ...brand.routes, ...brand.protocols],
+  }),
+];
+---
+
+<BaseLayout
+  title={`${brand.brandName} — 折前套餐价格、优惠码与品牌档案`}
+  description={brand.description}
+  canonicalPath={routePath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <article class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+
+      <div class="brand-hero">
+        <div>
+          <div class="eyebrow">
+            {brand.commercialSlot ? `首批排名第 ${brand.commercialSlot} 位` : brand.brandId} · 品牌档案
+          </div>
+          <h1>{brand.brandName}</h1>
+          <p class="section-lead">{brand.description}</p>
+          <div class="brand-badges">
+            <span class="badge badge-accent">{VERIFICATION_STATUS_LABELS[brand.verificationStatus]}</span>
+            <span class="badge badge-brand">{brand.intendedPositioning}</span>
+            {brand.couponCode && <span class="badge">优惠码：{brand.couponCode}</span>}
+            <span class="badge">最后更新：{brand.lastUpdated}</span>
+          </div>
+        </div>
+
+        <div class="brand-cta-panel">
+          <div class="cta-label">{brand.disclosureLabel}</div>
+          {brand.couponCode && (
+            <div class="coupon-box">
+              <span>结账优惠码：<strong><code>{brand.couponCode}</code></strong></span>
+              <button type="button" class="btn btn-ghost btn-xs" data-copy-detail-coupon={brand.couponCode}>复制</button>
+            </div>
+          )}
+          {brand.affiliateUrl ? (
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener"
+              class="btn btn-accent"
+            >
+              前往 {brand.brandName} 官网（商业推广链接）↗
+            </a>
+          ) : (
+            <div class="pending-cta-box">推广链接待核验。</div>
+          )}
+          {brand.reviewPath && (
+            <a href={brand.reviewPath} class="btn btn-primary">阅读 {brand.brandName} 5000字深度评测 →</a>
+          )}
+          <a href="/airport/compare/" class="btn btn-outline">加入多品牌并排对比</a>
+        </div>
+      </div>
+
+      {brand.rankingReason && (
+        <section class="answer-first">
+          <span class="answer-first-label">RANKING RATIONALE · 为什么排在第 {brand.commercialSlot} 位</span>
+          <p style="margin-bottom:0;">{brand.rankingReason}</p>
+        </section>
+      )}
+
+      <Disclosure variant="commercial" />
+
+      <section class="archive-section">
+        <h2>一、全档套餐价格表（打折前资费）</h2>
+        {brand.recommendedPlanNote && (
+          <p class="section-lead" style="margin-bottom:1rem;"><strong>选档建议：</strong>{brand.recommendedPlanNote}</p>
+        )}
+        <PricingTable plans={brand.plans} />
+      </section>
+
+      <section class="archive-section">
+        <h2>二、核心规格与线路档案</h2>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th>档案编号</th><td>{brand.brandId}</td><th>优惠码</th><td>{brand.couponCode ?? '暂无'}</td></tr>
+              <tr><th>价格区间（折前）</th><td>{brand.pricing.priceRangeLabel}</td><th>流量重置周期</th><td>{brand.trafficCycle}</td></tr>
+              <tr><th>线路定位</th><td>{brand.routes.join(' / ')}</td><th>支持协议</th><td>{brand.protocols.join(' / ')}</td></tr>
+              <tr><th>节点地区</th><td>{brand.nodeRegions.join('、')}</td><th>支持平台</th><td>{brand.platforms.join(' / ')}</td></tr>
+              <tr><th>并发设备限制</th><td>{brand.concurrentDevices}</td><th>客服渠道</th><td>{brand.customerService}</td></tr>
+              <tr><th>流媒体兼容</th><td>{brand.streamingSupport.status}（{brand.streamingSupport.details}）</td><th>AI 服务兼容</th><td>{brand.aiCompatibility.status}（{brand.aiCompatibility.details}）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="archive-section">
+        <h2>三、客户端兼容性与推荐搭配</h2>
+        <p>
+          常规订阅导入建议：Windows/macOS 优先使用 <a href="/clients/clash-verge/">Clash Verge Rev</a> 或 <a href="/clients/sing-box/">sing-box</a>；iOS 端使用 <a href="/clients/shadowrocket/">Shadowrocket（小火箭）</a> 或 <a href="/clients/stash/">Stash</a>；Android 端使用 <a href="/clients/v2rayng/">v2rayNG</a> 或 <a href="/clients/clash-meta/">Mihomo 系客户端</a>。
+        </p>
+      </section>
+
+      <section class="archive-section">
+        <h2>四、本站独立测试记录</h2>
+        <div class="editorial-card">
+          <p style="margin:0;">
+            <strong>暂无本站独立多时段测速采样记录。</strong>
+            依据节点学院 <a href="/lab/testing-methodology/">评测方法论</a>，在完成跨运营商、平峰与晚高峰对比采样前，本栏绝不编造延迟、丢包或下载速率数字。
+          </p>
+        </div>
+      </section>
+
+      <section class="archive-section">
+        <h2>五、数据来源记录与历史更新日志</h2>
+        <div class="editorial-grid grid-2">
+          <div class="editorial-card">
+            <h3>来源核验明细</h3>
+            <ul>
+              {brand.sourceRecords.map((sr) => (
+                <li>
+                  <strong>{sr.field}</strong>（{DATA_SOURCE_LABELS[sr.sourceType]}）— {sr.reference}（{sr.recordedAt}）
+                  {sr.note && <div class="muted-note">{sr.note}</div>}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="editorial-card">
+            <h3>档案变更记录</h3>
+            <ul>
+              {brand.changeLog.map((entry) => (
+                <li>
+                  <strong>{entry.date}</strong>：{entry.summary}（{DATA_SOURCE_LABELS[entry.sourceType]}）
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    gap: 2rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .brand-cta-panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .cta-label {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .coupon-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    background: var(--bg-paper);
+    border: 1px dashed var(--brand-accent);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+  }
+
+  .btn-xs {
+    padding: 0.2rem 0.55rem;
+    font-size: 0.76rem;
+  }
+
+  .archive-section {
+    margin-top: 2.5rem;
+  }
+
+  .muted-note {
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+    margin-top: 0.2rem;
+  }
+
+  @media (max-width: 860px) {
+    .brand-hero {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-detail-coupon]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copyDetailCoupon || '';
+      try {
+        await navigator.clipboard.writeText(code);
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => (btn.textContent = '复制'), 1500);
+      } catch {
+        btn.textContent = code;
+      }
+    });
+  });
+</script>

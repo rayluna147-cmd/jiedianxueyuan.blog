@@ -1,0 +1,963 @@
+---
+import { SITE } from '@data/site';
+
+export interface Props {
+  totalBrands: number;
+  totalArticles: number;
+  totalClients: number;
+}
+
+const { totalBrands, totalArticles, totalClients } = Astro.props;
+---
+
+<section class="cw-hero">
+  <div class="cw-hero-glow" aria-hidden="true"></div>
+  <div class="container cw-hero-inner">
+    <div class="cw-kicker step-reveal step-reveal-1">
+      <span class="cw-kicker-dot"></span>
+      <span>NODE ACADEMY · 节点学院 2026 中文节点与线路百科</span>
+    </div>
+
+    <h1 class="cw-title">
+      <span class="cw-title-grad step-reveal step-reveal-1">先理解线路，</span>
+      <span class="cw-title-plain step-reveal step-reveal-2">再选择节点。</span>
+    </h1>
+
+    <p class="cw-lede step-reveal step-reveal-2">
+      把中转、BGP、IEPL 专线、代理协议与全平台客户端彻底讲透。<br />
+      公开 6 家主流机场折前账面与顺位逻辑，用可核验的工程框架替你避坑。
+    </p>
+
+    <div class="cw-cta-row step-reveal step-reveal-3">
+      <a href="/airport/ranking/" class="cw-btn-dark">
+        <span class="cw-btn-main">查看 1–6 透明排行</span>
+        <span class="cw-btn-sub">含折前账面、优惠码与 5000 字评测</span>
+      </a>
+      <a href="/airport/recommend/" class="cw-btn-soft">
+        <span>阅读万字选购指南</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="cw-trust-row step-reveal step-reveal-3">
+      <span class="cw-trust-pill">
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 8.5l3.2 3.2L13 4.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        零虚构测速 · 待核验字段明确标注
+      </span>
+      <span class="cw-stat-pill">
+        <strong data-count={totalBrands} data-suffix=" 家">{totalBrands} 家</strong> 透明排行 ·
+        <strong data-count={totalArticles} data-suffix=" 篇">{totalArticles} 篇</strong> 万字长文 ·
+        <strong data-count={totalClients} data-suffix=" 款">{totalClients} 款</strong> 客户端百科
+      </span>
+    </div>
+
+    <!-- Quick Hot Search Bar -->
+    <div class="cw-hot-bar step-reveal step-reveal-3" aria-label="热门搜索词">
+      <button type="button" class="cw-search-trigger" data-hero-term="">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" />
+          <path d="M13.8 13.8L17.5 17.5" stroke-linecap="round" />
+        </svg>
+        <span>搜索光年梯、极连云、IEPL、Clash Verge Rev...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <div class="cw-hot-chips">
+        {SITE.popularSearches.slice(0, 6).map((term) => (
+          <button type="button" class="cw-chip" data-hero-term={term}>{term}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="cw-platform-strip step-reveal step-reveal-3">
+      <span>支持全平台配置与排查：</span>
+      <a href="/platform/windows/">Windows</a>
+      <span class="sep">·</span>
+      <a href="/platform/mac/">macOS</a>
+      <span class="sep">·</span>
+      <a href="/platform/linux/">Linux</a>
+      <span class="sep">·</span>
+      <a href="/platform/android/">Android</a>
+      <span class="sep">·</span>
+      <a href="/platform/ios/">iOS / iPadOS</a>
+      <span class="sep">·</span>
+      <a href="/clients/sing-box/">sing-box / 路由器</a>
+    </div>
+
+    <!-- Pure HTML/CSS Overlapping Multi-Device Mockup Lockup (macOS + iPad + iPhone) -->
+    <div class="cw-stage step-reveal step-reveal-3" aria-label="多端代理客户端与线路架构界面示意">
+      <!-- Left Floating iPhone with Dynamic Island -->
+      <div class="mock-iphone" aria-hidden="true">
+        <div class="iphone-island"></div>
+        <div class="iphone-top">
+          <span>9:41</span>
+          <span>5G</span>
+        </div>
+        <div class="iphone-head">
+          <strong>Shadowrocket</strong>
+          <span class="pill-on">已连接</span>
+        </div>
+        <div class="iphone-card">
+          <span class="ic-k">当前路由模式</span>
+          <strong>Rule · 分流规则</strong>
+        </div>
+        <div class="iphone-list">
+          <div class="il-row is-active">
+            <span>🇭🇰 香港 IEPL 01</span>
+            <span class="ms-good">TUN</span>
+          </div>
+          <div class="il-row">
+            <span>🇯🇵 东京 BGP 02</span>
+            <span class="ms-ok">VLESS</span>
+          </div>
+          <div class="il-row">
+            <span>🇸🇬 狮城原生 03</span>
+            <span class="ms-ok">SS22</span>
+          </div>
+          <div class="il-row">
+            <span>🇺🇸 美西家宽 04</span>
+            <span class="ms-ok">AI</span>
+          </div>
+        </div>
+        <div class="iphone-foot">
+          <span>光年梯 · 89元/年</span>
+          <span>GNT80</span>
+        </div>
+      </div>
+
+      <!-- Center Main macOS Client Window -->
+      <div class="mock-mac">
+        <div class="mac-titlebar">
+          <div class="mac-dots">
+            <span class="d-red"></span>
+            <span class="d-yellow"></span>
+            <span class="d-green"></span>
+          </div>
+          <div class="mac-title">Clash Verge Rev · Mihomo (Meta) Core — 节点学院配置演示</div>
+          <div class="mac-badge">TUN + Fake-IP</div>
+        </div>
+
+        <div class="mac-body">
+          <aside class="mac-side">
+            <div class="ms-item is-active">代理节点</div>
+            <div class="ms-item">订阅管理</div>
+            <div class="ms-item">分流规则</div>
+            <div class="ms-item">连接监控</div>
+            <div class="ms-item">DNS 设置</div>
+            <div class="ms-item">日志排查</div>
+          </aside>
+
+          <div class="mac-main">
+            <div class="mac-group-head">
+              <div>
+                <span class="mg-k">PROXY GROUP · 主力专线与中转池</span>
+                <strong>自动故障转移 (Fallback / URL-Test)</strong>
+              </div>
+              <span class="mg-tag">MIHOMO v1.19</span>
+            </div>
+
+            <div class="mac-nodes">
+              <div class="mac-node is-selected">
+                <div class="mn-top">
+                  <strong>🇭🇰 HK · IEPL 专线</strong>
+                  <span class="mn-proto">SS-2022</span>
+                </div>
+                <div class="mn-sub">低抖动二层专线 · 晚高峰主力</div>
+                <div class="mn-bar"><span style="width: 88%"></span></div>
+              </div>
+
+              <div class="mac-node">
+                <div class="mn-top">
+                  <strong>🇯🇵 JP · BGP 多线中转</strong>
+                  <span class="mn-proto">Trojan</span>
+                </div>
+                <div class="mn-sub">三网均衡入口 · 稳定主力</div>
+                <div class="mn-bar"><span style="width: 74%"></span></div>
+              </div>
+
+              <div class="mac-node">
+                <div class="mn-top">
+                  <strong>🇸🇬 SG · 原生 IP 出口</strong>
+                  <span class="mn-proto">VLESS</span>
+                </div>
+                <div class="mn-sub">流媒体与 AI 风控友好</div>
+                <div class="mn-bar"><span style="width: 80%"></span></div>
+              </div>
+
+              <div class="mac-node">
+                <div class="mn-top">
+                  <strong>🇺🇸 US · 住宅/家宽</strong>
+                  <span class="mn-proto">Hysteria2</span>
+                </div>
+                <div class="mn-sub">高风控账号与跨区校验</div>
+                <div class="mn-bar"><span style="width: 66%"></span></div>
+              </div>
+            </div>
+
+            <div class="mac-route-bar">
+              <span>本地终端</span>
+              <span class="route-line"></span>
+              <span class="route-pill">BGP / IEPL 入口</span>
+              <span class="route-line"></span>
+              <span class="route-pill is-blue">海外落地原生 IP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Floating iPad Telemetry Card -->
+      <div class="mock-ipad" aria-hidden="true">
+        <div class="ipad-head">
+          <span>节点学院 · 透明榜单</span>
+          <span class="ipad-dot"></span>
+        </div>
+        <div class="ipad-ranks">
+          <div class="ir-row">
+            <span class="ir-no">01</span>
+            <div>
+              <strong>光年梯</strong>
+              <span>89元/年 · GNT80</span>
+            </div>
+          </div>
+          <div class="ir-row">
+            <span class="ir-no">02</span>
+            <div>
+              <strong>极连云</strong>
+              <span>96元/年 · JLY888</span>
+            </div>
+          </div>
+          <div class="ir-row">
+            <span class="ir-no">03</span>
+            <div>
+              <strong>快狸</strong>
+              <span>15元起 · kl888</span>
+            </div>
+          </div>
+          <div class="ir-row">
+            <span class="ir-no">04</span>
+            <div>
+              <strong>速界</strong>
+              <span>15元起 · sujie888</span>
+            </div>
+          </div>
+        </div>
+        <div class="ipad-foot">点击下方卡片一键复制优惠码</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cw-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 5vw, 4.5rem);
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .cw-hero-glow {
+    position: absolute;
+    inset: -120px auto auto 50%;
+    transform: translateX(-50%);
+    width: 920px;
+    height: 460px;
+    background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.11) 0%, rgba(99, 102, 241, 0.04) 45%, transparent 72%);
+    pointer-events: none;
+  }
+
+  .cw-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cw-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.34rem 0.9rem;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.4rem;
+  }
+
+  .cw-kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--brand);
+  }
+
+  .cw-title {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 6vw, 4.35rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+  }
+
+  .cw-title-grad {
+    display: block;
+    background: linear-gradient(120deg, var(--brand-grad-start) 10%, var(--brand-grad-end) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cw-title-plain {
+    display: block;
+    color: var(--ink-primary);
+  }
+
+  .cw-lede {
+    margin: 0 0 2rem;
+    max-width: 620px;
+    font-size: clamp(1rem, 1.5vw, 1.14rem);
+    color: var(--ink-secondary);
+    line-height: 1.72;
+  }
+
+  .cw-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 1.45rem;
+  }
+
+  .cw-btn-dark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 1.7rem;
+    border-radius: 14px;
+    background: var(--ink-primary);
+    color: var(--bg-page);
+    text-decoration: none;
+    transition: transform var(--transition-fast), opacity var(--transition-fast), box-shadow var(--transition-fast);
+    box-shadow: var(--shadow-md);
+  }
+
+  .cw-btn-dark:hover {
+    color: var(--bg-page);
+    opacity: 0.92;
+    transform: translateY(-1px);
+  }
+
+  .cw-btn-main {
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .cw-btn-sub {
+    font-size: 0.72rem;
+    opacity: 0.78;
+    margin-top: 0.1rem;
+  }
+
+  .cw-btn-soft {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.78rem 1.55rem;
+    border-radius: 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    font-size: 0.96rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .cw-btn-soft:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .cw-trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.65rem 1.1rem;
+    margin-bottom: 1.3rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .cw-trust-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--status-green);
+    font-weight: 600;
+  }
+
+  .cw-stat-pill strong {
+    color: var(--ink-primary);
+  }
+
+  .cw-hot-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    max-width: 580px;
+    margin-bottom: 1.25rem;
+  }
+
+  .cw-search-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .cw-search-trigger:hover {
+    border-color: var(--brand);
+    background: var(--bg-card);
+    color: var(--ink-primary);
+  }
+
+  .cw-search-trigger span {
+    flex: 1;
+    text-align: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cw-search-trigger kbd {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.14rem 0.42rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--ink-muted);
+  }
+
+  .cw-hot-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .cw-chip {
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--ink-secondary);
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .cw-chip:hover {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .cw-platform-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem 0.55rem;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 2.8rem;
+  }
+
+  .cw-platform-strip a {
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .cw-platform-strip a:hover {
+    color: var(--brand);
+  }
+
+  .cw-platform-strip .sep {
+    opacity: 0.45;
+  }
+
+  /* Pure HTML/CSS Multi-Device Stage */
+  .cw-stage {
+    position: relative;
+    width: 100%;
+    max-width: 1040px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .mock-mac {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 720px;
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    text-align: left;
+  }
+
+  .mac-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding: 0.75rem 1rem;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .mac-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mac-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+  }
+
+  .d-red { background: #FF5F56; }
+  .d-yellow { background: #FFBD2E; }
+  .d-green { background: #27C93F; }
+
+  .mac-title {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mac-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    white-space: nowrap;
+  }
+
+  .mac-body {
+    display: grid;
+    grid-template-columns: 142px minmax(0, 1fr);
+    min-height: 290px;
+  }
+
+  .mac-side {
+    padding: 0.9rem 0.75rem;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .ms-item {
+    padding: 0.42rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: var(--ink-secondary);
+    font-weight: 500;
+  }
+
+  .ms-item.is-active {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .mac-main {
+    padding: 1.05rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  .mac-group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .mg-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .mac-group-head strong {
+    font-size: 0.92rem;
+    color: var(--ink-primary);
+  }
+
+  .mg-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    color: var(--ink-muted);
+  }
+
+  .mac-nodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .mac-node {
+    padding: 0.72rem 0.82rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-surface);
+  }
+
+  .mac-node.is-selected {
+    border-color: var(--brand);
+    background: var(--brand-soft);
+  }
+
+  .mn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .mn-top strong {
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+
+  .mn-proto {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .mn-sub {
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .mn-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--border-color);
+    overflow: hidden;
+  }
+
+  .mn-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--brand-grad-start), var(--brand-grad-end));
+  }
+
+  .mac-route-bar {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 0.8rem;
+    border-radius: 10px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--ink-secondary);
+  }
+
+  .route-line {
+    flex: 1;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 10px);
+    opacity: 0.55;
+  }
+
+  .route-pill {
+    padding: 0.16rem 0.5rem;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .route-pill.is-blue {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+
+  /* Left Floating iPhone */
+  .mock-iphone {
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    z-index: 3;
+    width: 204px;
+    padding: 0.65rem 0.7rem 0.75rem;
+    border-radius: 28px;
+    background: var(--bg-card);
+    border: 4px solid var(--ink-primary);
+    box-shadow: var(--shadow-lg);
+    text-align: left;
+  }
+
+  .iphone-island {
+    width: 62px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--ink-primary);
+    margin: 0 auto 0.45rem;
+  }
+
+  .iphone-top {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .iphone-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.55rem;
+  }
+
+  .iphone-head strong {
+    font-size: 0.82rem;
+    color: var(--ink-primary);
+  }
+
+  .pill-on {
+    font-size: 0.64rem;
+    font-weight: 700;
+    padding: 0.12rem 0.42rem;
+    border-radius: 999px;
+    background: rgba(22, 163, 74, 0.14);
+    color: var(--status-green);
+  }
+
+  .iphone-card {
+    padding: 0.48rem 0.58rem;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    margin-bottom: 0.55rem;
+  }
+
+  .ic-k {
+    display: block;
+    font-size: 0.64rem;
+    color: var(--brand);
+  }
+
+  .iphone-card strong {
+    font-size: 0.76rem;
+    color: var(--ink-primary);
+  }
+
+  .iphone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .il-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.34rem 0.48rem;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+  }
+
+  .il-row.is-active {
+    border: 1px solid var(--brand);
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .ms-good {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--status-green);
+    font-weight: 700;
+  }
+
+  .ms-ok {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--brand);
+  }
+
+  .iphone-foot {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--ink-muted);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.42rem;
+  }
+
+  /* Right Floating iPad Card */
+  .mock-ipad {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    z-index: 3;
+    width: 212px;
+    padding: 0.9rem;
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    text-align: left;
+  }
+
+  .ipad-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 0.65rem;
+  }
+
+  .ipad-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--brand);
+  }
+
+  .ipad-ranks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .ir-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.52rem;
+    border-radius: 10px;
+    background: var(--bg-surface);
+  }
+
+  .ir-no {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--brand);
+  }
+
+  .ir-row strong {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-primary);
+    line-height: 1.2;
+  }
+
+  .ir-row span:last-child {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    color: var(--ink-muted);
+  }
+
+  .ipad-foot {
+    margin-top: 0.65rem;
+    font-size: 0.68rem;
+    color: var(--ink-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 1080px) {
+    .mock-iphone,
+    .mock-ipad {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mac-body {
+      grid-template-columns: 1fr;
+    }
+    .mac-side {
+      display: none;
+    }
+    .mac-nodes {
+      grid-template-columns: 1fr;
+    }
+    .mac-route-bar {
+      flex-wrap: wrap;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-hero-term]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const term = btn.dataset.heroTerm || '';
+      const opener = (window as unknown as { openNodeAcademySearch?: (q?: string) => void }).openNodeAcademySearch;
+      if (opener) opener(term);
+    });
+  });
+</script>

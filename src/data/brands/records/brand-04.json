@@ -1,0 +1,121 @@
+{
+  "brandId": "NA-BRAND-004",
+  "brandName": "速界",
+  "slug": "sujie",
+  "aliases": ["速界机场", "SpeedWorld", "速界 sujie888"],
+  "description": "节点学院首批收录排名第 4 的机场品牌。覆盖 15 元 50G 到 200 元 1T 共 5 个月付档位，其中 25 元 130G 极速版兼顾入门预算与常规流媒体额度，支持优惠码 sujie888。",
+  "operationHistory": "待核验",
+  "plans": [
+    {
+      "name": "基础套餐",
+      "priceCny": 15,
+      "billingCycle": "月付",
+      "trafficGb": 50,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 15 元/月含 50G，适合低成本首月试水。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "极速版",
+      "priceCny": 25,
+      "billingCycle": "月付",
+      "trafficGb": 130,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 25 元/月含 130G（约 0.192 元/GB），比同价位 100G 档多出 30G 缓冲空间。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "超速版",
+      "priceCny": 50,
+      "billingCycle": "月付",
+      "trafficGb": 260,
+      "deviceLimit": "待核验",
+      "routeTier": "常规节点群（待核验）",
+      "notes": "打折前 50 元/月含 260G。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "光速版",
+      "priceCny": 99,
+      "billingCycle": "月付",
+      "trafficGb": 550,
+      "deviceLimit": "待核验",
+      "routeTier": "大流量档（待核验）",
+      "notes": "打折前 99 元/月含 550G。",
+      "sourceType": "user_provided"
+    },
+    {
+      "name": "跃迁版",
+      "priceCny": 200,
+      "billingCycle": "月付",
+      "trafficGb": 1024,
+      "deviceLimit": "待核验",
+      "routeTier": "超大流量档（待核验）",
+      "notes": "打折前 200 元/月含 1T 流量。",
+      "sourceType": "user_provided"
+    }
+  ],
+  "pricing": {
+    "startingMonthlyCny": 15,
+    "currency": "CNY",
+    "priceRangeLabel": "月付 ¥15–¥200/月（折前）",
+    "hasPayAsYouGo": false,
+    "sourceType": "user_provided"
+  },
+  "traffic": {
+    "monthlyMinGb": 50,
+    "monthlyMaxGb": 1024,
+    "summary": "50G/月 至 1T/月",
+    "multiplierNote": "节点倍率规则待核验",
+    "sourceType": "user_provided"
+  },
+  "trafficCycle": "月付按月重置",
+  "protocols": ["Shadowsocks", "Trojan", "VLESS"],
+  "routes": ["BGP中转", "中转线路"],
+  "nodeRegions": ["香港（待核验）", "日本（待核验）", "新加坡（待核验）", "美国（待核验）"],
+  "platforms": ["Windows", "macOS", "iOS", "Android", "Linux"],
+  "streamingSupport": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "aiCompatibility": {
+    "status": "待核验",
+    "details": "待本站独立采样后更新。",
+    "sourceType": "unverified"
+  },
+  "concurrentDevices": "待核验",
+  "customerService": "待核验",
+  "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "officialWebsite": "https://pygllc.speedworldaff.cc/",
+  "couponCode": "sujie888",
+  "recommendedPlanNote": "轻度按月试水看 15元 50G 基础档；常规月付建议看 25元 130G 极速版，结账使用优惠码 sujie888。",
+  "rankingReason": "排在第 4 位是因为速界同样具备 15 元入门月付和从 50G 到 1T 的完整 5 档阶梯，且 25 元 130G 极速版明显优于边缘节点同价位的 25 元 100G；但对比第 3 名快狸（35 元 250G、180 元 1T），速界在 260G（50 元）到 1T（200 元）中高阶梯的折前单价偏高，且同样暂无限时年付小包。",
+  "reviewPath": "/reviews/sujie/",
+  "sourceRecords": [
+    {
+      "field": "品牌名称、跳转链接、优惠码与套餐价格",
+      "sourceType": "user_provided",
+      "reference": "站长提交的品牌合作与折前资费清单",
+      "recordedAt": "2026-12-05"
+    }
+  ],
+  "verificationStatus": "partially_verified",
+  "lastUpdated": "2026-12-05",
+  "featured": true,
+  "commercialSlot": 4,
+  "isSponsored": true,
+  "disclosureLabel": "商业推广合作 · 优惠码 sujie888 · 排序第 4 位",
+  "categoryTags": ["recommend", "value", "cheap"],
+  "intendedPositioning": "首批第 4 名 · 15元低门槛月付 + 25元130G常规档位",
+  "testRecords": [],
+  "changeLog": [
+    {
+      "date": "2026-12-05",
+      "summary": "录入速界真实品牌名称、推广链接、优惠码 sujie888 及 5 档月付套餐，确立首批排名第 4 位。",
+      "sourceType": "user_provided"
+    }
+  ]
+}

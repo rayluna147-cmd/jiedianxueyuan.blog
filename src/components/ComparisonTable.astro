@@ -1,0 +1,192 @@
+---
+import type { BrandRecord } from '@data/brands/schema';
+import { VERIFICATION_STATUS_LABELS } from '@data/brands/schema';
+
+export interface Props {
+  brands: BrandRecord[];
+}
+
+const { brands } = Astro.props;
+const serialized = JSON.stringify(
+  brands.map((b, idx) => ({
+    rank: `第 ${idx + 1} 名`,
+    slug: b.slug,
+    brandId: b.brandId,
+    brandName: b.brandName,
+    couponCode: b.couponCode ?? '暂无',
+    intendedPositioning: b.intendedPositioning,
+    recommendedPlanNote: b.recommendedPlanNote ?? '按月付基础档起步',
+    rankingReason: b.rankingReason ?? '—',
+    verificationLabel: VERIFICATION_STATUS_LABELS[b.verificationStatus],
+    priceLabel: b.pricing.priceRangeLabel,
+    trafficSummary: b.traffic.summary,
+    trafficCycle: b.trafficCycle,
+    routes: b.routes.join(' / '),
+    protocols: b.protocols.join(' / '),
+    platforms: b.platforms.join(' / '),
+    streaming: b.streamingSupport.status,
+    ai: b.aiCompatibility.status,
+    lastUpdated: b.lastUpdated,
+  }))
+);
+---
+
+<div class="compare-tool" data-compare-tool>
+  <div class="compare-selector-bar">
+    <div class="compare-selector-title">选择要并排对比的品牌档案（支持 2 至 4 家）：</div>
+    <div class="compare-checkboxes">
+      {brands.map((b, idx) => (
+        <label class="compare-chip">
+          <input
+            type="checkbox"
+            value={b.slug}
+            checked={idx < 3}
+            data-compare-checkbox
+          />
+          <span>NO.{idx + 1} {b.brandName}</span>
+        </label>
+      ))}
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table data-compare-table>
+      <thead>
+        <tr data-compare-head>
+          <th>对比维度</th>
+        </tr>
+      </thead>
+      <tbody data-compare-body></tbody>
+    </table>
+  </div>
+  <p class="compare-hint" data-compare-hint hidden>请至少勾选 2 家品牌进行横向对比。</p>
+  <script type="application/json" data-compare-payload set:html={serialized} />
+</div>
+
+<style>
+  .compare-selector-bar {
+    background: var(--bg-surface);
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-sm);
+    padding: 1.15rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .compare-selector-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .compare-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .compare-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-paper);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+
+  .compare-chip:has(input:checked) {
+    border-color: var(--brand-primary);
+    background: rgba(40, 89, 76, 0.09);
+    color: var(--brand-primary);
+    font-weight: 600;
+  }
+
+  .compare-hint {
+    color: var(--brand-accent-dark);
+    font-size: 0.9rem;
+  }
+</style>
+
+<script>
+  interface CompareBrand {
+    rank: string;
+    slug: string;
+    brandId: string;
+    brandName: string;
+    couponCode: string;
+    intendedPositioning: string;
+    recommendedPlanNote: string;
+    rankingReason: string;
+    verificationLabel: string;
+    priceLabel: string;
+    trafficSummary: string;
+    trafficCycle: string;
+    routes: string;
+    protocols: string;
+    platforms: string;
+    streaming: string;
+    ai: string;
+    lastUpdated: string;
+  }
+
+  const ROWS: { key: keyof CompareBrand; label: string }[] = [
+    { key: 'rank', label: '首批综合排名' },
+    { key: 'couponCode', label: '专属优惠码' },
+    { key: 'priceLabel', label: '折前套餐价格区间' },
+    { key: 'recommendedPlanNote', label: '首推/甜点方案' },
+    { key: 'trafficSummary', label: '月流量范围' },
+    { key: 'trafficCycle', label: '流量周期' },
+    { key: 'rankingReason', label: '排名依据' },
+    { key: 'verificationLabel', label: '核验状态' },
+    { key: 'routes', label: '线路定位' },
+    { key: 'protocols', label: '支持协议' },
+    { key: 'platforms', label: '支持平台' },
+    { key: 'streaming', label: '流媒体实测状态' },
+    { key: 'ai', label: 'AI 兼容实测状态' },
+    { key: 'lastUpdated', label: '档案更新时间' },
+  ];
+
+  document.querySelectorAll<HTMLElement>('[data-compare-tool]').forEach((root) => {
+    const payloadEl = root.querySelector<HTMLScriptElement>('[data-compare-payload]');
+    const headRow = root.querySelector<HTMLTableRowElement>('[data-compare-head]');
+    const bodyEl = root.querySelector<HTMLTableSectionElement>('[data-compare-body]');
+    const hintEl = root.querySelector<HTMLElement>('[data-compare-hint]');
+    const checkboxes = Array.from(root.querySelectorAll<HTMLInputElement>('[data-compare-checkbox]'));
+    if (!payloadEl || !headRow || !bodyEl) return;
+
+    const data: CompareBrand[] = JSON.parse(payloadEl.textContent || '[]');
+
+    function render() {
+      const selectedSlugs = checkboxes.filter((cb) => cb.checked).map((cb) => cb.value).slice(0, 4);
+      const selected = data.filter((item) => selectedSlugs.includes(item.slug));
+
+      if (hintEl) hintEl.hidden = selected.length >= 2;
+
+      headRow!.innerHTML =
+        '<th>对比维度</th>' +
+        selected
+          .map((b) => `<th><a href="/brands/${b.slug}/">${b.brandName}</a></th>`)
+          .join('');
+
+      bodyEl!.innerHTML = ROWS.map(
+        (row) =>
+          `<tr><th>${row.label}</th>${selected.map((b) => `<td>${b[row.key]}</td>`).join('')}</tr>`
+      ).join('');
+    }
+
+    checkboxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        const checked = checkboxes.filter((c) => c.checked);
+        if (checked.length > 4) {
+          cb.checked = false;
+          return;
+        }
+        render();
+      });
+    });
+
+    render();
+  });
+</script>

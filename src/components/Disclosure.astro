@@ -1,0 +1,53 @@
+---
+export interface Props {
+  variant?: 'editorial' | 'commercial';
+}
+
+const { variant = 'editorial' } = Astro.props;
+---
+
+<aside class={`disclosure-box disclosure-${variant}`} aria-label="信息披露与数据来源声明">
+  <div class="disclosure-title">
+    {variant === 'commercial' ? '商业合作与评测独立性披露' : '数据核验与来源声明'}
+  </div>
+  <p>
+    {variant === 'commercial'
+      ? '节点学院（NODE ACADEMY）严格分离商业展示位与客观性能评测。页面中如含推广链接，均显式标注商业性质并使用 rel="nofollow sponsored noopener"；所有尚未核验的品牌参数均标注“待核验”，绝不将品牌宣传自动写作本站实测结论。'
+      : '本文所有技术原理、协议特征与客户端维护状态均基于公开技术规范与官方仓库信息整理；涉及服务商能力或测速表现时，严格区分官方宣传、历史记录与本站独立采样。'}
+    <a href="/disclosure/">查看完整披露政策 →</a>
+  </p>
+</aside>
+
+<style>
+  .disclosure-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--rule-color);
+    border-left: 3px solid var(--brand-accent);
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    margin: 1.5rem 0;
+  }
+
+  .disclosure-title {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--brand-accent-dark);
+    margin-bottom: 0.35rem;
+  }
+
+  .disclosure-box p {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .disclosure-box a {
+    margin-left: 0.4rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+</style>

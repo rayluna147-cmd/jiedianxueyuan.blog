@@ -1,0 +1,150 @@
+<div class="route-diagram-box" data-route-diagram>
+  <div class="diagram-controls" role="tablist" aria-label="切换线路架构示意图">
+    <button type="button" role="tab" class="diag-tab is-active" aria-selected="true" data-route-mode="iepl">IEPL / IPLC 专线</button>
+    <button type="button" role="tab" class="diag-tab" aria-selected="false" data-route-mode="bgp">BGP 多线中转</button>
+    <button type="button" role="tab" class="diag-tab" aria-selected="false" data-route-mode="direct">公网直连</button>
+  </div>
+
+  <div class="diagram-stage">
+    <svg viewBox="0 0 760 220" width="760" height="220" role="img" aria-label="跨境代理线路架构路径图">
+      <rect width="760" height="220" fill="#1B2420" rx="4" />
+
+      <!-- Static Nodes -->
+      <rect x="28" y="82" width="110" height="56" rx="4" fill="#232F2A" stroke="#F3F0E8" stroke-width="1.5" />
+      <text x="83" y="106" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">用户终端</text>
+      <text x="83" y="124" text-anchor="middle" fill="#A3AE8A" font-size="10" font-family="monospace">Clash / sing-box</text>
+
+      <rect x="616" y="82" width="116" height="56" rx="4" fill="#232F2A" stroke="#F3F0E8" stroke-width="1.5" />
+      <text x="674" y="106" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">海外目标服务</text>
+      <text x="674" y="124" text-anchor="middle" fill="#A3AE8A" font-size="10" font-family="monospace">Web / AI / Stream</text>
+
+      <!-- Mode: IEPL -->
+      <g data-mode-layer="iepl">
+        <line x1="138" y1="110" x2="240" y2="110" stroke="#C47750" stroke-width="3" class="svg-flow" />
+        <rect x="240" y="76" width="128" height="68" rx="4" fill="#28594C" stroke="#C47750" stroke-width="1.8" />
+        <text x="304" y="104" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">境内多线入口</text>
+        <text x="304" y="123" text-anchor="middle" fill="#E9D6CA" font-size="10" font-family="monospace">BGP / 专线接入</text>
+
+        <line x1="368" y1="110" x2="462" y2="110" stroke="#C47750" stroke-width="4" class="svg-flow" />
+        <text x="415" y="92" text-anchor="middle" fill="#C47750" font-size="11" font-family="monospace">IEPL/IPLC 私有专线</text>
+
+        <rect x="462" y="76" width="110" height="68" rx="4" fill="#232F2A" stroke="#C47750" stroke-width="1.5" />
+        <text x="517" y="104" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">境外落地集群</text>
+        <text x="517" y="123" text-anchor="middle" fill="#A3AE8A" font-size="10" font-family="monospace">HK / JP / SG / US</text>
+        <line x1="572" y1="110" x2="616" y2="110" stroke="#A3AE8A" stroke-width="2.5" />
+      </g>
+
+      <!-- Mode: BGP -->
+      <g data-mode-layer="bgp" style="display:none">
+        <line x1="138" y1="110" x2="236" y2="110" stroke="#A3AE8A" stroke-width="2.8" class="svg-flow" />
+        <rect x="236" y="76" width="136" height="68" rx="4" fill="#232F2A" stroke="#A3AE8A" stroke-width="1.8" />
+        <text x="304" y="104" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">国内 BGP 中转机</text>
+        <text x="304" y="123" text-anchor="middle" fill="#A3AE8A" font-size="10" font-family="monospace">电信/联通/移动智能选路</text>
+
+        <line x1="372" y1="110" x2="466" y2="110" stroke="#A3AE8A" stroke-width="2.6" stroke-dasharray="6 6" class="svg-flow-slow" />
+        <text x="419" y="92" text-anchor="middle" fill="#A3AE8A" font-size="10.5" font-family="monospace">加密公网隧道转发</text>
+
+        <rect x="466" y="76" width="106" height="68" rx="4" fill="#232F2A" stroke="#A3AE8A" stroke-width="1.5" />
+        <text x="519" y="104" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">海外落地机</text>
+        <text x="519" y="123" text-anchor="middle" fill="#C5CBBF" font-size="10" font-family="monospace">多地区出口 IP</text>
+        <line x1="572" y1="110" x2="616" y2="110" stroke="#A3AE8A" stroke-width="2.2" />
+      </g>
+
+      <!-- Mode: Direct -->
+      <g data-mode-layer="direct" style="display:none">
+        <line x1="138" y1="110" x2="452" y2="110" stroke="#85968E" stroke-width="2.2" stroke-dasharray="5 7" class="svg-flow-slow" />
+        <rect x="242" y="142" width="180" height="36" rx="3" fill="#2A332F" stroke="#5A6C64" stroke-width="1" />
+        <text x="332" y="164" text-anchor="middle" fill="#C5CBBF" font-size="11">公网国际出口（晚高峰易拥堵）</text>
+
+        <rect x="452" y="76" width="120" height="68" rx="4" fill="#232F2A" stroke="#85968E" stroke-width="1.5" />
+        <text x="512" y="104" text-anchor="middle" fill="#F3F0E8" font-size="13" font-weight="700">海外直连节点</text>
+        <text x="512" y="123" text-anchor="middle" fill="#A3AE8A" font-size="10" font-family="monospace">Reality / Hy2</text>
+        <line x1="572" y1="110" x2="616" y2="110" stroke="#85968E" stroke-width="2" />
+      </g>
+    </svg>
+  </div>
+
+  <p class="diagram-note" data-route-note>
+    IEPL / IPLC 专线通过私有二层或物理电路跨越边界，不经普通公共国际出口，因此在 20:00–23:30 晚高峰依然保持极低丢包与稳定抖动。
+  </p>
+</div>
+
+<style>
+  .route-diagram-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    margin: 1.8rem 0;
+  }
+
+  .diagram-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .diag-tab {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rule-color);
+    background: var(--bg-paper);
+    color: var(--ink-secondary);
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .diag-tab.is-active {
+    background: var(--bg-dark);
+    border-color: var(--bg-dark);
+    color: var(--ink-on-dark);
+  }
+
+  .diagram-stage {
+    overflow-x: auto;
+  }
+
+  .diagram-stage svg {
+    display: block;
+    width: 100%;
+    min-width: 540px;
+    height: auto;
+  }
+
+  .diagram-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+  }
+</style>
+
+<script>
+  const NOTES: Record<string, string> = {
+    iepl: 'IEPL / IPLC 专线通过私有二层或物理电路跨越边界，不经普通公共国际出口，因此在 20:00–23:30 晚高峰依然保持极低丢包与稳定抖动。',
+    bgp: 'BGP 多线中转通过国内多运营商自治系统入口吸收本地跨网损耗，再经加密隧道转发至海外落地节点，是当前性价比最均衡的主流方案。',
+    direct: '公网直连省去了境内中转与专线成本，通常配合 VLESS-Reality 或 Hysteria2 增强抗探测与弱网吞吐，但在晚高峰国际出口拥堵时上限低于中转与专线。',
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-route-diagram]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-route-mode]'));
+    const layers = Array.from(root.querySelectorAll<SVGGElement>('[data-mode-layer]'));
+    const noteEl = root.querySelector<HTMLElement>('[data-route-note]');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.routeMode || 'iepl';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        layers.forEach((layer) => {
+          layer.style.display = layer.dataset.modeLayer === mode ? '' : 'none';
+        });
+        if (noteEl && NOTES[mode]) noteEl.textContent = NOTES[mode];
+      });
+    });
+  });
+</script>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import BrandGrid from '@components/BrandGrid.astro';
+import Disclosure from '@components/Disclosure.astro';
+import { getAllBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd, buildCollectionPageJsonLd, buildCanonical, buildItemListJsonLd } from '@utils/seo';
+
+const brands = getAllBrands();
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '品牌数据库', href: '/brands/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd(
+    '机场品牌动态数据库',
+    '节点学院统一维护的机场品牌档案数据库，支持按线路类型、协议、价格、流量与核验状态动态筛选。',
+    buildCanonical('/brands/')
+  ),
+  buildItemListJsonLd(
+    '节点学院收录品牌列表',
+    brands.map((b) => ({ name: b.brandName, url: `/brands/${b.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="机场品牌数据库 — 动态筛选与核验档案"
+  description="浏览节点学院机场品牌动态数据库，按线路架构、支持协议、月付价格、流量额度与数据核验状态筛选，查阅完整品牌档案。"
+  canonicalPath="/brands/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">DYNAMIC BRAND DATABASE</div>
+      <h1>机场品牌数据库</h1>
+      <p class="section-lead">
+        当前数据库共收录 <strong>{brands.length}</strong> 家机场品牌档案，架构支持后续无限新增品牌记录。所有页面、排行榜与对比工具均读取同一份结构化数据源，确保状态同步与来源透明。
+      </p>
+
+      <Disclosure variant="commercial" />
+      <BrandGrid brands={brands} showFilters={true} idPrefix="db-brands" />
+    </div>
+  </section>
+</BaseLayout>

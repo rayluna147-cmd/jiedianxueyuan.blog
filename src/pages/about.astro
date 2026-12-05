@@ -1,0 +1,42 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { buildBreadcrumbJsonLd } from '@utils/seo';
+
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '关于节点学院', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="关于节点学院 NODE ACADEMY"
+  description="了解节点学院（jiedianxueyuan.blog）的创站定位、技术出版理念、动态品牌数据库架构与内容独立性原则。"
+  canonicalPath="/about/"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <section class="section">
+    <div class="container prose">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">ABOUT NODE ACADEMY</div>
+      <h1>关于节点学院（NODE ACADEMY）</h1>
+      <p>
+        <strong>节点学院（NODE ACADEMY，jiedianxueyuan.blog）</strong> 是一个以科技出版与网络研究标准建设的中文代理网络知识平台。我们的核心理念非常直接：<strong>先理解线路，再选择节点。</strong>
+      </p>
+      <h2>我们为什么要建立节点学院？</h2>
+      <p>
+        中文互联网上关于“机场推荐”“梯子评测”的信息长期存在三大问题：第一，商业推广与客观评测混为一谈，佣金高低直接决定排名；第二，大量页面堆砌过时的客户端教程（甚至仍在推荐已停更数年的软件与不安全汉化包）；第三，把“原生 IP”“家宽 IP”“IEPL 专线”等技术概念当作营销话术，缺乏可核验的原理拆解。
+      </p>
+      <h2>我们的核心坚持</h2>
+      <ul>
+        <li><strong>原理先行</strong>：把中转、BGP、IPLC/IEPL、协议开销、DNS 与 TUN 机制讲透，让读者具备独立判断能力。</li>
+        <li><strong>数据来源透明</strong>：严格区分用户提供资料、品牌官方宣传、历史记录、当前已核验资料、本站独立测试与尚未核实状态。</li>
+        <li><strong>拒绝伪造</strong>：绝不编造价格、测速数字、运营年限、虚假作者资历或虚构评价。</li>
+        <li><strong>长期可扩展架构</strong>：品牌数据库与内容矩阵均采用结构化工程设计，持续跟随协议与客户端生态迭代。</li>
+      </ul>
+      <p>
+        延伸阅读：<a href="/editorial-policy/">编辑原则与评测方法</a> · <a href="/disclosure/">商业合作与推广披露</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

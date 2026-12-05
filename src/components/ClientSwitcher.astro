@@ -1,0 +1,80 @@
+---
+import { CLIENTS } from '@data/clients';
+import ClientCard from '@components/ClientCard.astro';
+
+const OS_TABS = ['全部', 'Windows', 'macOS', 'iOS', 'Android', 'Linux'] as const;
+---
+
+<div class="client-switcher" data-client-switcher>
+  <div class="os-tabs" role="tablist" aria-label="按操作系统切换客户端">
+    {OS_TABS.map((os, idx) => (
+      <button
+        type="button"
+        role="tab"
+        class={`os-tab ${idx === 0 ? 'is-active' : ''}`}
+        aria-selected={idx === 0 ? 'true' : 'false'}
+        data-os-tab={os}
+      >
+        {os}
+      </button>
+    ))}
+  </div>
+
+  <div class="editorial-grid grid-3" data-client-grid>
+    {CLIENTS.map((client) => <ClientCard client={client} />)}
+  </div>
+</div>
+
+<style>
+  .os-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .os-tab {
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--rule-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .os-tab:hover {
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+
+  .os-tab.is-active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #F3F0E8;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-client-switcher]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-os-tab]'));
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-client-card]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const selected = tab.dataset.osTab || '全部';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach((card) => {
+          const platforms = (card.dataset.platforms || '').split(',');
+          card.hidden = selected !== '全部' && !platforms.includes(selected);
+        });
+      });
+    });
+  });
+</script>

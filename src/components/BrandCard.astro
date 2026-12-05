@@ -1,0 +1,311 @@
+---
+import type { BrandRecord } from '@data/brands/schema';
+import { VERIFICATION_STATUS_LABELS } from '@data/brands/schema';
+
+export interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const statusLabel = VERIFICATION_STATUS_LABELS[brand.verificationStatus];
+const rankNum = brand.commercialSlot !== null ? String(brand.commercialSlot).padStart(2, '0') : '—';
+const isTopTier = brand.commercialSlot !== null && brand.commercialSlot <= 2;
+---
+
+<article
+  class={`bento-brand-card ${isTopTier ? 'is-top' : ''}`}
+  data-brand-card
+  data-routes={brand.routes.join(',')}
+  data-protocols={brand.protocols.join(',')}
+  data-platforms={brand.platforms.join(',')}
+  data-status={brand.verificationStatus}
+  data-price={brand.pricing.startingMonthlyCny ?? ''}
+  data-traffic={brand.traffic.monthlyMinGb ?? ''}
+>
+  <div class="bb-rank">
+    <span class={`bb-rank-pill ${isTopTier ? 'is-top' : ''}`}>#{rankNum}</span>
+    <span class="bb-id">{brand.brandId}</span>
+  </div>
+
+  <div class="bb-body">
+    <div class="bb-head">
+      <h3><a href={`/brands/${brand.slug}/`}>{brand.brandName}</a></h3>
+      <span class="badge badge-brand">{brand.intendedPositioning}</span>
+      <span class="badge">{statusLabel}</span>
+    </div>
+
+    {brand.recommendedPlanNote && (
+      <div class="bb-rec">
+        <span class="bb-rec-tag">首推方案</span>
+        <span>{brand.recommendedPlanNote}</span>
+      </div>
+    )}
+
+    <p class="bb-reason">{brand.rankingReason ?? brand.description}</p>
+  </div>
+
+  <div class="bb-specs">
+    <div class="bb-spec-item">
+      <span class="spec-k">折前资费</span>
+      <strong class="spec-v">{brand.pricing.priceRangeLabel}</strong>
+    </div>
+    <div class="bb-spec-item">
+      <span class="spec-k">线路 / 协议</span>
+      <span class="spec-v">{brand.routes.join(' / ')} · {brand.protocols.join(' / ')}</span>
+    </div>
+    {brand.couponCode && (
+      <div class="bb-spec-item">
+        <span class="spec-k">专属优惠码</span>
+        <button type="button" class="coupon-copy-btn" data-copy-coupon={brand.couponCode}>
+          <code>{brand.couponCode}</code>
+          <span>复制</span>
+        </button>
+      </div>
+    )}
+  </div>
+
+  <div class="bb-actions">
+    {brand.affiliateUrl ? (
+      <a
+        href={brand.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class="btn btn-primary"
+      >
+        官网直达 ↗
+      </a>
+    ) : (
+      <span class="btn btn-ghost is-disabled">链接待核验</span>
+    )}
+    {brand.reviewPath && (
+      <a href={brand.reviewPath} class="btn btn-outline">5000字评测</a>
+    )}
+    <a href={`/brands/${brand.slug}/`} class="btn btn-ghost">完整套餐表</a>
+  </div>
+</article>
+
+<style>
+  .bento-brand-card {
+    display: grid;
+    grid-template-columns: 74px minmax(0, 1.6fr) minmax(220px, 0.95fr) 152px;
+    gap: 1.35rem;
+    align-items: start;
+    padding: 1.35rem 1.45rem;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .bento-brand-card:hover {
+    border-color: var(--brand);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  .bento-brand-card.is-top {
+    background: linear-gradient(135deg, var(--brand-soft) 0%, var(--bg-card) 34%);
+  }
+
+  .bb-rank {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .bb-rank-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 40px;
+    padding: 0 0.6rem;
+    border-radius: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .bb-rank-pill.is-top {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+  }
+
+  .bb-id {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--ink-muted);
+  }
+
+  .bb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .bb-head h3 {
+    margin: 0;
+    font-size: 1.28rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .bb-head h3 a {
+    color: var(--ink-primary);
+  }
+
+  .bb-head h3 a:hover {
+    color: var(--brand);
+  }
+
+  .bb-rec {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+    padding: 0.38rem 0.7rem;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    font-size: 0.84rem;
+    color: var(--ink-primary);
+    line-height: 1.5;
+  }
+
+  .bb-rec-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--brand);
+  }
+
+  .bb-reason {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .bb-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-left: 1.1rem;
+    border-left: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+  }
+
+  .spec-k {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    margin-bottom: 0.12rem;
+  }
+
+  .spec-v {
+    color: var(--ink-primary);
+    line-height: 1.45;
+  }
+
+  .coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    background: var(--bg-surface);
+    border: 1px dashed var(--brand);
+    cursor: pointer;
+    font-size: 0.78rem;
+    color: var(--brand);
+    font-weight: 600;
+    transition: background var(--transition-fast);
+  }
+
+  .coupon-copy-btn:hover {
+    background: var(--brand-soft);
+  }
+
+  .coupon-copy-btn code {
+    background: transparent;
+    padding: 0;
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .bb-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .bb-actions .btn {
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    font-size: 0.82rem;
+    border-radius: 10px;
+  }
+
+  .is-disabled {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  @media (max-width: 1020px) {
+    .bento-brand-card {
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+    }
+    .bb-rank {
+      flex-direction: row;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .bb-specs {
+      border-left: none;
+      padding-left: 0;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    }
+    .bb-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .bb-actions .btn {
+      flex: 1;
+      min-width: 112px;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-coupon]').forEach((btn) => {
+    if (btn.dataset.bound === '1') return;
+    btn.dataset.bound = '1';
+    btn.addEventListener('click', async () => {
+      const code = btn.dataset.copyCoupon || '';
+      const label = btn.querySelector('span');
+      try {
+        await navigator.clipboard.writeText(code);
+        if (label) {
+          label.textContent = '已复制 ✓';
+          setTimeout(() => (label.textContent = '复制'), 1500);
+        }
+      } catch {
+        if (label) label.textContent = code;
+      }
+    });
+  });
+</script>

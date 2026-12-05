@@ -1,0 +1,45 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ComparisonTable from '@components/ComparisonTable.astro';
+import Disclosure from '@components/Disclosure.astro';
+import { getAllBrands } from '@data/brands';
+import { buildBreadcrumbJsonLd, buildCanonical, buildCollectionPageJsonLd } from '@utils/seo';
+
+const brands = getAllBrands();
+const breadcrumbs = [
+  { label: '首页', href: '/' },
+  { label: '机场推荐', href: '/airport/recommend/' },
+  { label: '多品牌对比工具', href: '/airport/compare/' },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildCollectionPageJsonLd(
+    '多品牌机场交互式对比工具',
+    '选择 2 至 4 家机场品牌档案，并排比对线路架构、支持协议、月付起步价、流媒体与 AI 兼容性。',
+    buildCanonical('/airport/compare/')
+  ),
+];
+---
+
+<BaseLayout
+  title="机场对比工具 — 多品牌线路、协议与规格并排对比"
+  description="节点学院交互式多品牌机场对比工具，实时读取统一品牌数据库，支持勾选 2 至 4 家品牌横向核对线路、协议、地区、并发与核验状态。"
+  canonicalPath="/airport/compare/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <Breadcrumb items={breadcrumbs} />
+      <div class="eyebrow">INTERACTIVE COMPARISON</div>
+      <h1>多品牌机场并排对比工具</h1>
+      <p class="section-lead">
+        自由勾选 2 至 4 家已收录品牌档案，横向核对线路类型、支持协议、价格区间、并发限制与核验状态。未来新增品牌记录后，本工具无需修改代码即可自动纳入对比。
+      </p>
+
+      <Disclosure variant="commercial" />
+      <ComparisonTable brands={brands} />
+    </div>
+  </section>
+</BaseLayout>

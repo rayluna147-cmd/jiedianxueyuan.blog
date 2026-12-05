@@ -1,0 +1,82 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '@layouts/ArticleLayout.astro';
+
+const SECTION_HREF_MAP: Record<string, string> = {
+  airport: '/airport/recommend/',
+  reviews: '/brands/',
+  routes: '/routes/',
+  ip: '/ip/',
+  protocol: '/protocol/',
+  clients: '/clients/',
+  platform: '/platform/',
+  lab: '/lab/',
+  knowledge: '/knowledge/',
+  guides: '/guides/',
+  troubleshooting: '/troubleshooting/',
+  faq: '/faq/',
+};
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((entry) => {
+    const cleanSlug = entry.data.routePath.replace(/^\/|\/$/g, '');
+    return {
+      params: { slug: cleanSlug },
+      props: { entry, allArticles: articles },
+    };
+  });
+}
+
+const { entry, allArticles } = Astro.props;
+const { Content, headings } = await render(entry);
+
+const related = allArticles
+  .filter((a) => entry.data.relatedPaths.includes(a.data.routePath))
+  .slice(0, 3)
+  .map((a) => ({
+    title: a.data.title,
+    description: a.data.description,
+    href: a.data.routePath,
+    sectionLabel: a.data.sectionLabel,
+  }));
+
+const fallbackRelated =
+  related.length > 0
+    ? related
+    : allArticles
+        .filter((a) => a.data.routePath !== entry.data.routePath && a.data.section === entry.data.section)
+        .slice(0, 3)
+        .map((a) => ({
+          title: a.data.title,
+          description: a.data.description,
+          href: a.data.routePath,
+          sectionLabel: a.data.sectionLabel,
+        }));
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  routePath={entry.data.routePath}
+  sectionLabel={entry.data.sectionLabel}
+  sectionHref={SECTION_HREF_MAP[entry.data.section] ?? '/'}
+  articleType={entry.data.articleType}
+  answerFirst={entry.data.answerFirst}
+  keyTakeaways={entry.data.keyTakeaways}
+  keywords={entry.data.keywords}
+  updatedAt={entry.data.updatedAt}
+  readingMinutes={entry.data.readingMinutes}
+  headings={headings}
+  faq={entry.data.faq}
+  references={entry.data.references}
+  related={fallbackRelated}
+  showBrandShowcase={entry.data.showBrandShowcase}
+  brandTagFilter={entry.data.brandTagFilter}
+  showRouteDiagram={entry.data.showRouteDiagram}
+  showProtocolMatrix={entry.data.showProtocolMatrix}
+  showClientSwitcher={entry.data.showClientSwitcher}
+  disclosureVariant={entry.data.section === 'airport' ? 'commercial' : 'editorial'}
+>
+  <Content />
+</ArticleLayout>

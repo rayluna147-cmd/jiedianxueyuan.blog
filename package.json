@@ -1,0 +1,25 @@
+{
+  "name": "jiedianxueyuan.blog",
+  "version": "1.0.0",
+  "description": "节点学院 NODE ACADEMY - 中文机场推荐、线路架构、代理协议、客户端百科与透明评测技术博客",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "validate:brands": "node scripts/audit/validate-brands.mjs",
+    "audit": "node scripts/audit/site-audit.mjs",
+    "indexnow": "node scripts/indexnow/submit.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.11",
+    "typescript": "^6.0.3"
+  }
+}

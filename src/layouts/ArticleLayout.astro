@@ -1,0 +1,657 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ReadingProgress from '@components/ReadingProgress.astro';
+import TableOfContents from '@components/TableOfContents.astro';
+import FAQ from '@components/FAQ.astro';
+import Disclosure from '@components/Disclosure.astro';
+import RelatedArticles from '@components/RelatedArticles.astro';
+import BrandGrid from '@components/BrandGrid.astro';
+import RouteDiagram from '@components/RouteDiagram.astro';
+import ProtocolMatrix from '@components/ProtocolMatrix.astro';
+import ClientSwitcher from '@components/ClientSwitcher.astro';
+import { getAllBrands, getBrandsByTag } from '@data/brands';
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildCanonical,
+  buildFaqJsonLd,
+  type BreadcrumbItem,
+} from '@utils/seo';
+
+export interface Props {
+  title: string;
+  description: string;
+  routePath: string;
+  sectionLabel: string;
+  sectionHref: string;
+  articleType?: 'Article' | 'TechArticle' | 'BlogPosting';
+  answerFirst: string;
+  keyTakeaways?: string[];
+  keywords?: string[];
+  updatedAt: string;
+  readingMinutes?: number;
+  headings: { depth: number; slug: string; text: string }[];
+  faq?: { question: string; answer: string }[];
+  references?: { label: string; note: string; url?: string }[];
+  related?: { title: string; description: string; href: string; sectionLabel: string }[];
+  showBrandShowcase?: boolean;
+  brandTagFilter?: string;
+  showRouteDiagram?: boolean;
+  showProtocolMatrix?: boolean;
+  showClientSwitcher?: boolean;
+  disclosureVariant?: 'editorial' | 'commercial';
+}
+
+const {
+  title,
+  description,
+  routePath,
+  sectionLabel,
+  sectionHref,
+  articleType = 'TechArticle',
+  answerFirst,
+  keyTakeaways = [],
+  keywords = [],
+  updatedAt,
+  readingMinutes = 10,
+  headings,
+  faq = [],
+  references = [],
+  related = [],
+  showBrandShowcase = false,
+  brandTagFilter,
+  showRouteDiagram = false,
+  showProtocolMatrix = false,
+  showClientSwitcher = false,
+  disclosureVariant = 'editorial',
+} = Astro.props;
+
+const canonicalUrl = buildCanonical(routePath);
+const breadcrumbs: BreadcrumbItem[] = [
+  { label: '首页', href: '/' },
+  { label: sectionLabel, href: sectionHref },
+  { label: title, href: routePath },
+];
+
+const jsonLd: Record<string, unknown>[] = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildArticleJsonLd({
+    type: articleType,
+    title,
+    description,
+    url: canonicalUrl,
+    dateModified: updatedAt,
+    keywords,
+  }),
+];
+const faqSchema = buildFaqJsonLd(faq);
+if (faqSchema) jsonLd.push(faqSchema);
+
+const brandsToDisplay = showBrandShowcase
+  ? brandTagFilter
+    ? getBrandsByTag(brandTagFilter)
+    : getAllBrands()
+  : [];
+
+// Build full-site collapsible Wiki Sidebar + Prev/Next links
+const SECTION_ORDER: { key: string; label: string; hub: string }[] = [
+  { key: 'reviews', label: '机场深度评测', hub: '/airport/ranking/' },
+  { key: 'airport', label: '机场推荐与选型', hub: '/airport/' },
+  { key: 'routes', label: '线路技术专题', hub: '/routes/' },
+  { key: 'ip', label: 'IP 属性专题', hub: '/ip/' },
+  { key: 'protocol', label: '代理协议百科', hub: '/protocol/' },
+  { key: 'clients', label: '全平台客户端', hub: '/clients/' },
+  { key: 'platform', label: '操作系统教程', hub: '/platform/' },
+  { key: 'guides', label: '新手入门指南', hub: '/guides/' },
+  { key: 'troubleshooting', label: '故障排查手册', hub: '/troubleshooting/' },
+  { key: 'knowledge', label: '知识学院', hub: '/knowledge/' },
+  { key: 'lab', label: '评测实验室', hub: '/lab/' },
+];
+
+const allArticles = await getCollection('articles');
+const groupedSidebar = SECTION_ORDER.map((sec) => {
+  const items = allArticles
+    .filter((a) => a.data.section === sec.key)
+    .sort((a, b) => a.data.homeOrder - b.data.homeOrder)
+    .map((a) => ({
+      title: a.data.title,
+      href: a.data.routePath,
+    }));
+  const isActiveGroup = items.some((item) => item.href === routePath);
+  return { ...sec, items, isActiveGroup };
+}).filter((g) => g.items.length > 0);
+
+const flatArticles = groupedSidebar.flatMap((g) => g.items);
+const currentIndex = flatArticles.findIndex((item) => item.href === routePath);
+const prevArticle = currentIndex > 0 ? flatArticles[currentIndex - 1] : null;
+const nextArticle = currentIndex >= 0 && currentIndex < flatArticles.length - 1 ? flatArticles[currentIndex + 1] : null;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={routePath}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <ReadingProgress />
+
+  <!-- Mobile Wiki Local Nav Sub-bar -->
+  <div class="vp-local-nav">
+    <button type="button" class="vp-menu-btn" data-wiki-drawer-open aria-label="打开文档目录">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 5h14M3 10h14M3 15h10" stroke-linecap="round" />
+      </svg>
+      <span>文档目录</span>
+    </button>
+    <a href="#article-top" class="vp-top-link">返回顶部 ↑</a>
+  </div>
+
+  <div class="vp-doc-shell" id="article-top">
+    <!-- Column 1: Left Sticky Collapsible Wiki Sidebar -->
+    <aside class="vp-sidebar" data-wiki-sidebar aria-label="全站文档目录">
+      <div class="vp-sidebar-head">
+        <span>NODE ACADEMY WIKI</span>
+        <button type="button" class="vp-sidebar-close" data-wiki-drawer-close aria-label="关闭目录">✕</button>
+      </div>
+      <nav class="vp-sidebar-nav">
+        {groupedSidebar.map((group) => (
+          <details class="vp-nav-group" open={group.isActiveGroup}>
+            <summary class="vp-nav-summary">
+              <span>{group.label}</span>
+              <span class="vp-nav-count">{group.items.length}</span>
+            </summary>
+            <ul class="vp-nav-items">
+              {group.items.map((item) => {
+                const isActive = item.href === routePath;
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      class={`vp-nav-link ${isActive ? 'is-active' : ''}`}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {item.title}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        ))}
+      </nav>
+    </aside>
+    <div class="vp-sidebar-backdrop" data-wiki-backdrop hidden></div>
+
+    <!-- Column 2: Center Readable Prose Column -->
+    <article class="vp-content">
+      <header class="vp-doc-header">
+        <Breadcrumb items={breadcrumbs} />
+        <div class="vp-section-pill">{sectionLabel}</div>
+        <h1>{title}</h1>
+        <p class="vp-doc-lead">{description}</p>
+
+        <div class="vp-meta-bar">
+          <span>最后核验与更新：<time datetime={updatedAt}>{updatedAt}</time></span>
+          <span>预计阅读：约 {readingMinutes} 分钟</span>
+          <button type="button" class="copy-link-btn" data-copy-url={canonicalUrl}>
+            复制本文链接
+          </button>
+        </div>
+      </header>
+
+      <section class="answer-first" aria-label="核心结论速览">
+        <span class="answer-first-label">ANSWER FIRST · 核心结论</span>
+        <p>{answerFirst}</p>
+        {keyTakeaways.length > 0 && (
+          <ul class="takeaway-list">
+            {keyTakeaways.map((point) => <li>{point}</li>)}
+          </ul>
+        )}
+      </section>
+
+      <Disclosure variant={disclosureVariant} />
+
+      {showRouteDiagram && <RouteDiagram />}
+      {showProtocolMatrix && <ProtocolMatrix />}
+      {showClientSwitcher && <ClientSwitcher />}
+
+      {showBrandShowcase && brandsToDisplay.length > 0 && (
+        <section class="embedded-brands" aria-label="相关品牌档案">
+          <h2>对应品牌动态档案（来自统一品牌数据库）</h2>
+          <p class="section-lead">
+            以下列表实时读取自节点学院统一品牌数据库。尚未补充实测与官方核验的字段统一标注为“待核验”，商业展示位与性能评价严格分离。
+          </p>
+          <BrandGrid brands={brandsToDisplay} showFilters={true} idPrefix={`article-${routePath.replace(/\W+/g, '')}`} />
+        </section>
+      )}
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <!-- Prev / Next Bordered Doc Cards (ClashWiki / VitePress Signature) -->
+      {(prevArticle || nextArticle) && (
+        <nav class="vp-prev-next" aria-label="上下篇文档导航">
+          {prevArticle ? (
+            <a href={prevArticle.href} class="vp-pager-card is-prev">
+              <span class="vp-pager-lbl">← 上一篇</span>
+              <strong>{prevArticle.title}</strong>
+            </a>
+          ) : (
+            <div></div>
+          )}
+          {nextArticle && (
+            <a href={nextArticle.href} class="vp-pager-card is-next">
+              <span class="vp-pager-lbl">下一篇 →</span>
+              <strong>{nextArticle.title}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <FAQ items={faq} />
+
+      {references.length > 0 && (
+        <section class="references-block" aria-label="参考资料与依据">
+          <h2>参考资料与核验依据</h2>
+          <ol>
+            {references.map((ref) => (
+              <li>
+                <strong>{ref.label}</strong>：{ref.note}
+                {ref.url && (
+                  <>
+                    {' '}
+                    <a href={ref.url} target="_blank" rel="nofollow noopener">查看来源 ↗</a>
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
+      <RelatedArticles items={related} />
+    </article>
+
+    <!-- Column 3: Right Sticky Outline TOC -->
+    <div class="vp-aside">
+      <TableOfContents headings={headings} />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vp-local-nav {
+    display: none;
+    position: sticky;
+    top: var(--nav-height);
+    z-index: 40;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 1.25rem;
+    background: var(--bg-nav);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.82rem;
+  }
+
+  .vp-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .vp-top-link {
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+  }
+
+  /* 3-Column VitePress / ClashWiki Shell */
+  .vp-doc-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr) 232px;
+    gap: 0;
+    align-items: start;
+  }
+
+  /* Left Wiki Sidebar */
+  .vp-sidebar {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+    background: var(--bg-sidebar);
+    border-right: 1px solid var(--border-subtle);
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .vp-sidebar-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    padding: 0 0.5rem 0.85rem;
+    margin-bottom: 0.65rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .vp-sidebar-close {
+    display: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-primary);
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .vp-nav-group {
+    margin-bottom: 0.45rem;
+  }
+
+  .vp-nav-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.48rem 0.55rem;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+
+  .vp-nav-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .vp-nav-summary:hover {
+    background: var(--bg-surface-hover);
+  }
+
+  .vp-nav-count {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .vp-nav-items {
+    list-style: none;
+    padding: 0.2rem 0 0.45rem 0.45rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.12rem;
+  }
+
+  .vp-nav-link {
+    display: block;
+    padding: 0.36rem 0.6rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    color: var(--ink-secondary);
+    transition: background var(--transition-fast), color var(--transition-fast);
+  }
+
+  .vp-nav-link:hover {
+    background: var(--bg-surface-hover);
+    color: var(--ink-primary);
+  }
+
+  .vp-nav-link.is-active {
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  /* Center Content Column */
+  .vp-content {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2.2rem clamp(1.25rem, 3.5vw, 3rem) 4.5rem;
+    min-width: 0;
+  }
+
+  .vp-doc-header {
+    padding-bottom: 1.65rem;
+    margin-bottom: 1.8rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .vp-section-pill {
+    display: inline-block;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 0.74rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .vp-doc-header h1 {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+  }
+
+  .vp-doc-lead {
+    margin: 0 0 1.2rem;
+    font-size: 1rem;
+    color: var(--ink-secondary);
+    line-height: 1.72;
+  }
+
+  .vp-meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.4rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .copy-link-btn {
+    padding: 0.28rem 0.7rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .copy-link-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .takeaway-list {
+    margin: 0.75rem 0 0;
+    padding-left: 1.25rem;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+  }
+
+  .takeaway-list li {
+    margin-bottom: 0.35rem;
+  }
+
+  .embedded-brands {
+    margin: 2rem 0 2.6rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* Prev / Next Bordered Cards */
+  .vp-prev-next {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .vp-pager-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 1rem 1.15rem;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--ink-primary);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .vp-pager-card:hover {
+    border-color: var(--brand);
+    box-shadow: var(--shadow-sm);
+    color: var(--ink-primary);
+  }
+
+  .vp-pager-card.is-next {
+    text-align: right;
+  }
+
+  .vp-pager-lbl {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .vp-pager-card strong {
+    font-size: 0.92rem;
+    color: var(--brand);
+    line-height: 1.4;
+  }
+
+  .references-block {
+    margin-top: 2.6rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+  }
+
+  .references-block ol {
+    padding-left: 1.35rem;
+  }
+
+  .references-block li {
+    margin-bottom: 0.55rem;
+  }
+
+  /* Right Outline Column */
+  .vp-aside {
+    position: sticky;
+    top: var(--nav-height);
+    align-self: start;
+    max-height: calc(100vh - var(--nav-height));
+    overflow-y: auto;
+    padding: 2.2rem 1.25rem 2.5rem 0;
+  }
+
+  @media (max-width: 1280px) {
+    .vp-doc-shell {
+      grid-template-columns: 256px minmax(0, 1fr);
+    }
+    .vp-aside {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .vp-local-nav {
+      display: flex;
+    }
+    .vp-doc-shell {
+      grid-template-columns: 1fr;
+    }
+    .vp-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      height: 100vh;
+      width: min(300px, 84vw);
+      z-index: 120;
+      transform: translateX(-105%);
+      transition: transform var(--transition-med);
+      box-shadow: var(--shadow-lg);
+    }
+    .vp-sidebar.is-open {
+      transform: translateX(0);
+    }
+    .vp-sidebar-close {
+      display: inline-block;
+    }
+    .vp-sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .vp-prev-next {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-url]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const url = btn.dataset.copyUrl || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        const orig = btn.textContent;
+        btn.textContent = '已复制链接 ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1800);
+      } catch {
+        btn.textContent = '请手动复制地址栏';
+      }
+    });
+  });
+
+  const sidebar = document.querySelector<HTMLElement>('[data-wiki-sidebar]');
+  const backdrop = document.querySelector<HTMLElement>('[data-wiki-backdrop]');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-wiki-drawer-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-wiki-drawer-close]');
+
+  function setDrawer(open: boolean) {
+    sidebar?.classList.toggle('is-open', open);
+    if (backdrop) backdrop.hidden = !open;
+  }
+
+  openBtn?.addEventListener('click', () => setDrawer(true));
+  closeBtn?.addEventListener('click', () => setDrawer(false));
+  backdrop?.addEventListener('click', () => setDrawer(false));
+</script>
