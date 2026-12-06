@@ -19,13 +19,12 @@ const { totalBrands, totalArticles, totalClients } = Astro.props;
     </div>
 
     <h1 class="cw-title">
-      <span class="cw-title-grad step-reveal step-reveal-1">先理解线路，</span>
-      <span class="cw-title-plain step-reveal step-reveal-2">再选择节点。</span>
+      <span class="cw-title-grad step-reveal step-reveal-1">机场推荐：</span><span class="cw-title-plain step-reveal step-reveal-2">2026稳定机场、性价比机场与选择指南</span>
     </h1>
 
     <p class="cw-lede step-reveal step-reveal-2">
-      把中转、BGP、IEPL 专线、代理协议与全平台客户端彻底讲透。<br />
-      公开 6 家主流机场折前账面与顺位逻辑，用可核验的工程框架替你避坑。
+      节点学院 2026 机场推荐指南：公开 6 家机场品牌评测、折前套餐对比与顺位逻辑，<br />
+      深入拆解中转、BGP、IEPL 专线线路分析与 Clash、小火箭等全平台客户端兼容知识。
     </p>
 
     <div class="cw-cta-row step-reveal step-reveal-3">
@@ -300,10 +299,11 @@ const { totalBrands, totalArticles, totalClients } = Astro.props;
 
   .cw-title {
     margin: 0 0 1.25rem;
-    font-size: clamp(2.5rem, 6vw, 4.35rem);
+    max-width: 960px;
+    font-size: clamp(2.05rem, 4.4vw, 3.45rem);
     font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -0.035em;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
   }
 
   .cw-title-grad {
